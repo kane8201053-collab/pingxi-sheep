@@ -12,6 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M14 6h36l-7 40H21z' fill='%23D4552F'/%3E%3Cpath d='M21 46h22l-2 6H23z' fill='%23F1C641'/%3E%3Cellipse cx='32' cy='58' rx='4' ry='5' fill='%23F59A3A'/%3E%3C/svg%3E">
 <style>*,*::before,*::after{box-sizing:border-box}html,body{margin:0;padding:0}</style>
 <title>平溪線小羊漫遊</title>
+<meta name="claude:search" content="A 3D low-poly web game of the Pingxi railway line in Taiwan: guide a sheep through Jingtong, Pingxi, Lingjiao, Wanggu and Shifen, visit landmarks, play mini-games and release sky lanterns. A guided-walk mode leads you stop by stop, with real photos from Wikimedia Commons on each stop card. Works in Chinese, English, Japanese and Korean, with shared multiplayer rooms.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
@@ -658,6 +659,54 @@ body.racing .zone-banner,body.racing .invite{display:none!important}
   .brand-text>span{display:none}
   #musicLabel,#mpLabel{display:none}
 }
+/* 小羊導遊帶路 */
+.lbl-guide{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 8px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:12px;font-weight:800;box-shadow:var(--shadow-sm);white-space:nowrap;cursor:pointer}
+.lbl-guide i{width:10px;height:10px;background:#F1A341;clip-path:polygon(0 0,100% 45%,0 90%)}
+.tour{position:absolute;left:50%;top:calc(150px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:9;width:min(410px,calc(100vw - 28px));display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);border-top:4px solid var(--tc,#F1A341);animation:pop .25s ease-out}
+.tour-top{display:flex;align-items:flex-start;gap:10px}
+.tour-av{flex:none;width:40px;height:40px;border-radius:50%;background:color-mix(in srgb,var(--tc) 16%,var(--paper));display:grid;place-items:center}.tour-av svg{width:32px;height:32px}
+.tour-txt{flex:1;min-width:0}.tour-txt .eyebrow{margin:0 0 2px;color:var(--tc)}
+.tour-say{margin:0;font-size:13.5px;font-weight:700;line-height:1.45}
+.tour-dots{list-style:none;margin:0;padding:0;display:flex;gap:4px}
+.tour-dots li{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative;font-size:10.5px;color:var(--muted)}
+.tour-dots li::before{content:"";position:absolute;top:5px;left:-50%;right:50%;height:2px;background:var(--line)}.tour-dots li:first-child::before{display:none}
+.tour-dots li.done::before,.tour-dots li.cur::before{background:var(--tc)}
+.tour-dots i{position:relative;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--line);box-sizing:border-box}
+.tour-dots li.done i{background:var(--tc);border-color:var(--tc)}.tour-dots li.cur i{border-color:var(--tc);box-shadow:0 0 0 3px color-mix(in srgb,var(--tc) 25%,transparent)}
+.tour-dots span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tour-dots li.cur span,.tour-dots li.done span{color:var(--ink);font-weight:700}
+.tour .row{display:flex;gap:8px;flex-wrap:wrap}.tour .btn{padding:9px 14px;font-size:13.5px}
+.tour .btn.accent{background:var(--tc);color:#fff}
+.tour-picks{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.tour-pick{padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);border-left:5px solid var(--tc)}
+.tour-pick.mine{background:color-mix(in srgb,var(--tc) 7%,transparent)}
+.tp-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.tp-head b{font-size:16px;color:var(--tc)}.tp-head span{font-size:12.5px;color:var(--muted)}
+.tp-head em{margin-left:auto;font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--tc);padding:2px 8px;border-radius:999px}
+.tp-stops{margin:6px 0 8px;font-size:13px;font-weight:700;line-height:1.6}.tp-stops i{font-style:normal;color:var(--muted);margin:0 5px}
+.tour-pick .row{display:flex;align-items:center;justify-content:space-between;gap:8px}.tp-meta{font-size:12px;color:var(--muted)}
+.tour-pick .btn.accent{background:var(--tc);color:#fff;padding:8px 16px}
+.tour-banner{display:flex;align-items:baseline;gap:8px;margin:0 0 10px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--tc) 12%,transparent);border-left:4px solid var(--tc)}
+.tour-banner b{color:var(--tc);font-size:14px}.tour-banner span{font-size:12.5px;color:var(--muted)}
+.tour-cta{margin:12px 0 4px;padding:14px;border-radius:14px;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;gap:8px}
+.tour-cta p{margin:0;font-size:13px;line-height:1.5}.tour-cta p b{display:block;font-size:15px;margin-bottom:2px}
+.tour-cta .btn{align-self:flex-start}.tour-cta small{font-size:11px;opacity:.72;line-height:1.45}
+.guide-cred{margin:12px 0 0;font-size:10.5px;line-height:1.5;color:var(--muted)}
+body.racing .tour{display:none!important}
+.ph-wrap{flex-shrink:0;min-width:0}.ph-wrap[hidden]{display:none}
+.ph-strip{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;margin:0 0 4px;padding-bottom:4px;scrollbar-width:thin}
+.ph{flex:0 0 66%;min-width:0;margin:0;scroll-snap-align:start}.ph-strip[data-n="1"] .ph{flex-basis:100%}
+.ph-img{display:block;width:100%;aspect-ratio:3/2;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--line);cursor:zoom-in}
+.ph-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s}.ph-img:hover img{transform:scale(1.03)}
+.ph figcaption{margin-top:3px;font-size:10px;line-height:1.35;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ph figcaption a{color:inherit}
+.ph.ph-err{display:none}
+.ph-src{margin:0;font-size:10.5px;line-height:1.45;color:var(--muted)}
+.phbox{position:fixed;inset:0;z-index:70;background:rgba(18,16,14,.88);display:flex;align-items:center;justify-content:center;padding:56px 16px 24px;animation:fade .2s ease-out}.phbox[hidden]{display:none}
+.phbox figure{margin:0;max-width:min(960px,100%);display:flex;flex-direction:column;align-items:center;gap:10px}
+.phbox img{max-width:100%;max-height:74vh;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.45);background:#2a2724}
+.phbox figcaption{color:#EDEAE4;font-size:12.5px;line-height:1.55;text-align:center}.phbox figcaption b{font-size:14px}.phbox figcaption span{opacity:.7}.phbox figcaption a{color:#fff}
+.phbox #phClose{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px}
+.ph-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:28px;line-height:1;cursor:pointer}
+.ph-nav.prev{left:10px}.ph-nav.next{right:10px}.phbox[data-n="1"] .ph-nav{display:none}
+@media (max-width:620px){.tour{top:auto;bottom:calc(150px + env(safe-area-inset-bottom,0px));padding:10px 12px;gap:6px}.tour-av{width:32px;height:32px}.tour-av svg{width:26px;height:26px}.tour-say{font-size:12.5px}.tour .btn{padding:8px 12px;font-size:12.5px}.tour-dots{font-size:10px}}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
 }
@@ -688,6 +737,7 @@ body.racing .zone-banner,body.racing .invite{display:none!important}
     <button class="tool" id="tView" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 2H2v3M11 2h3v3M5 14H2v-3M11 14h3v-3"/></svg><span id="viewLabel">全景</span></button>
     <button class="tool" id="tSheep" type="button"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="6" cy="8" r="3.2"/><circle cx="10" cy="8" r="3.2"/><circle cx="8" cy="6" r="3"/><rect x="11.5" y="6.5" width="3.5" height="3.5" rx="1.5"/></svg><span data-i18n="tool_sheep">我的小羊</span></button>
     <button class="tool" id="tList" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 4h12M2 8h12M2 12h8"/></svg><span data-i18n="tool_list">清單</span></button>
+    <button class="tool" id="tTour" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 15V1.5"/><path d="M4.6 2.2l9 2.8-9 3z" fill="currentColor" stroke-linejoin="round"/></svg><span data-i18n="tool_tour">導遊</span></button>
     <button class="tool" id="tTrain" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="2" width="10" height="9" rx="2"/><path d="M3 7h10M5 14l1.5-3M11 14l-1.5-3"/></svg><span data-i18n="tool_train">搭火車</span></button>
     <button class="tool" id="tStamp" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="3.4"/></svg><span data-i18n="tool_stamp">集章</span><i class="badge" id="stampCount">0/4</i></button>
     <button class="tool" id="tNames" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="4" cy="5" r="2"/><path d="M8 5h6M2.5 11h11.5"/><circle cx="4" cy="11" r="0.1"/></svg><span data-i18n="tool_names">店名</span></button>
@@ -714,6 +764,8 @@ body.racing .zone-banner,body.racing .invite{display:none!important}
   <button class="prompt" id="prompt" type="button" hidden></button>
   <div class="invite" id="invite" role="region" aria-live="polite" hidden></div>
   <div class="race-card" id="race" role="region" aria-live="polite" hidden></div>
+  <div class="tour" id="tour" role="region" aria-live="polite" hidden></div>
+  <div class="phbox" id="phbox" role="dialog" aria-modal="true" aria-labelledby="phCap" hidden><figure><img id="phImg" alt="" referrerpolicy="no-referrer" decoding="async"><figcaption id="phCap"></figcaption></figure><button class="ph-nav prev" id="phPrev" type="button" data-i18n-aria="ph_prev" aria-label="上一張">‹</button><button class="ph-nav next" id="phNext" type="button" data-i18n-aria="ph_next" aria-label="下一張">›</button><button class="icon-btn" id="phClose" type="button" data-i18n-aria="aria_close" aria-label="關閉">✕</button></div>
   <div class="race-count" id="raceCount" aria-live="assertive" hidden></div>
   <div class="toast" id="toast" role="status" hidden></div>
 
@@ -758,6 +810,7 @@ body.racing .zone-banner,body.racing .invite{display:none!important}
       <h2 id="guideTitle" data-i18n="guide_title">操作小提示</h2>
       <ul id="guideList"></ul>
       <div class="row"><button class="btn accent" id="guideOk" type="button" data-i18n="guide_ok">知道了</button><button class="btn ghost" id="guideReplay" type="button" data-i18n="guide_replay">重看介紹</button></div>
+      <p class="guide-cred" data-i18n="credits">地圖資料 © OpenStreetMap 貢獻者（ODbL）・部分座標參考維基百科・實景照片來自 Wikimedia Commons（各照片標示作者與 CC 授權）・3D 引擎 three.js（MIT）・字型 Noto Sans（OFL）。本網站不是台鐵、新北市政府或活動主辦單位的官方網站；店家與景點名稱僅作介紹。</p>
     </div>
   </div>
 
@@ -781,7 +834,7 @@ body.racing .zone-banner,body.racing .invite{display:none!important}
 </div>
 
 <script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"},"integrity":{"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js":"sha384-61S/Nu32S3E5+n+KpCOTb2eRYps6fVKm+9Gz1QBvSePFthb46f063Aa/qe/lykFZ","https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js":"sha384-jHGXS4+FuVOBnZkNme2ury3Ccg5DWDLYK22xX/WGdZCZsjRM4J+3n6Qc4CXx1Hjf","https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/EffectComposer.js":"sha384-L+Ns9skCAqjab7aG8LH5VLknBCoENW7p37sOj39jnITwlWZFabWc29JwzgYf6ygy","https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/OutputPass.js":"sha384-RJJc+pg+Ue2ZwXlf8n78cPHMiHrqfr+AxxabF5vkXMXjNPF6nSUoqb20IQXkMo6c","https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/RenderPass.js":"sha384-LwKrkOBAkmQ2KT4cv6P6q9Rb9L01GIFU34Zp16tGWZoBnrVuujfjpYZb7OxEMb0J","https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/UnrealBloomPass.js":"sha384-R734/7SvtqjjeteDKG4qcQA0adDCZ1ZcKfYUZsbVr9qqHGlgSXH9eNN4b3NIgwuc","https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/ShaderPass.js":"sha384-zetU6HhR/vTtgSvnS9DE+GQPZhVT/ZOSLa/1+DSM6rkM9hvBgQWr9bCEosZt93ch","https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/MaskPass.js":"sha384-SDM80tiGflO8UDV/QzR/mASjcc/+wF7KfRVFNHJUIPcTctwoPI8GoWVTlccZw7V4","https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/Pass.js":"sha384-gSqIFh8vMmp1veyOysIS3KPVUl/A5JPefYvW4b89OeYeW0bwkrjN7qcC1h0XJK/K","https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/CopyShader.js":"sha384-kzVlcj2amFaRNIWZ5zE0PmIN+QTNWWvrgKk31S8N/7w0nf7Qq3xqxHRLbD2UPPSl","https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/LuminosityHighPassShader.js":"sha384-621kiA/kIdX8rtH6VU6+SwMVx+B8g7MQ6x0fei5dZVX3CQZSLkpOlglIk9sxE+/g","https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/OutputShader.js":"sha384-fT4woAJJtXcAxElHG1cGfIZkiSxaj7u+24LHlfNVDZZ9aSjZvr2emMGPmcD9eF0V","https://cdn.jsdelivr.net/npm/mqtt@5.14.1/dist/mqtt.esm.js":"sha384-ufNplDKhe24AgBf7HJcHdH61glWdmXmnJhSuhLocn638Z3Ie0brsswmATDwErtEg"}}
 </script>
 <script type="module">
 import * as THREE from 'three';
@@ -799,6 +852,50 @@ const FONT=()=>`${FONTS[LANG]}, "Noto Sans TC", sans-serif`;
 const tight=()=>LANG==='ja'||LANG==='ko';
 
 d('brand_title','平溪線小羊漫遊','Pingxi Line Sheep Stroll','平渓線ひつじさんぽ','핑시선 양 산책');
+// 小羊導遊帶路
+d('guide_lbl','小羊導遊','Sheep guide','ひつじガイド','양 가이드');
+d('tool_tour','導遊','Tour','ガイド','가이드');
+d('ph_prev','上一張','Previous photo','前の写真','이전 사진');
+d('ph_next','下一張','Next photo','次の写真','다음 사진');
+d('ph_open','放大看照片','View larger','拡大して見る','크게 보기');
+d('ph_src','實景照片來自 Wikimedia Commons 的自由授權作品，作者與授權標示在每張照片下方。','Photos are freely licensed works from Wikimedia Commons; the author and licence are under each photo.','写真は Wikimedia Commons の自由ライセンス作品です。作者とライセンスは各写真の下に記載しています。','사진은 Wikimedia Commons의 자유 이용 저작물이에요. 작가와 라이선스는 각 사진 아래에 표시했어요.');
+d('gt_tour','跟小羊導遊走一條路線','Walk a route with the sheep guide','ひつじガイドとルートを歩く','양 가이드와 코스 걷기');
+d('p_guide','跟小羊導遊走','Walk with the sheep guide','ひつじガイドと歩く','양 가이드와 걷기');
+d('tour_eyebrow','小羊導遊帶路・體驗遊','Sheep-guided walk · Try it','ひつじガイドの体験ツアー','양 가이드 체험 투어');
+d('tour_pick_h','選一條路線','Pick a route','ルートを選ぶ','코스 고르기');
+d('tour_pick_lede','跟著舉旗的小羊導遊，照真實站點的順序走一遍。地上會出現腳印，每到一站就有一張導覽卡；走完全程，就能預約跟真人導遊一起走。','Follow the flag-waving sheep guide past the real stops in order. Paw prints show the way, every stop has a guide card, and at the end you can sign up to walk it with a real guide.','旗を持ったひつじガイドについて、実際の見どころを順番に歩きます。足あとが道を示し、各スポットでガイドカードが開きます。最後まで歩いたら、本物のガイドツアーに申し込めます。','깃발을 든 양 가이드를 따라 실제 명소를 순서대로 걸어요. 바닥의 발자국이 길을 알려 주고, 명소마다 안내 카드가 열려요. 끝까지 걸으면 실제 가이드 투어를 신청할 수 있어요.');
+d('tour_route_note','體驗遊路線依公開的在地小旅行路線整理，僅供參考；實際路線、集合地點與報名方式，以主辦單位公告為準。','These routes follow the published local walking tours and are for reference only; the real routes, meeting points and sign-up are as announced by the organizer.','体験ツアーのルートは公開されている地元ツアーをもとにした参考です。実際のルート・集合場所・申込方法は主催者の発表に従ってください。','체험 투어 코스는 공개된 현지 투어를 바탕으로 한 참고용이에요. 실제 코스·집합 장소·신청 방법은 주최 측 공지를 따라 주세요.');
+d('tour_shifen','十分線','Shifen route','十分ルート','스펀 코스');
+d('tour_jingtong','菁桐線','Jingtong route','菁桐ルート','징퉁 코스');
+d('tour_pingxi','平溪線','Pingxi route','平渓ルート','핑시 코스');
+d('tour_theme_shifen','吊橋遺跡、望古瀑布，一路走到十分老街','Old bridge ruins and Wanggu Falls, ending on Shifen Old Street','吊り橋跡と望古の滝を通って十分老街へ','현수교 터와 왕구 폭포를 지나 스펀 옛거리까지');
+d('tour_theme_jingtong','礦業小鎮、木造車站與日式宿舍','Mining town, timber station and Japanese-era dorms','炭鉱の町、木造駅舎と日本式宿舎','탄광 마을, 목조 역사와 일본식 숙소');
+d('tour_theme_pingxi','鐵道秘境、瀑布與戰時記憶','Hidden railway village, falls and wartime stories','鉄道の秘境、滝と戦時の記憶','철길 비경, 폭포와 전쟁의 기억');
+d('tour_n','{n} 站','{n} stops','{n}か所','{n}곳');
+d('tour_start','出發','Start','出発','출발');
+d('tour_done_tag','已走完','Done','完歩','완주');
+d('tour_busy','比賽中不能開始導覽','Finish the race first','レース中はガイドを始められません','경주 중에는 가이드를 시작할 수 없어요');
+d('tour_stop_n','第 {i}／{n} 站','Stop {i} of {n}','{i}／{n} か所目','{n}곳 중 {i}번째');
+d('tour_next','下一站：{n}','Next: {n}','次は {n}','다음: {n}');
+d('tour_end','結束導覽','End tour','ガイドを終える','가이드 끝내기');
+d('tour_again','換一條路線','Another route','別のルートへ','다른 코스');
+d('tour_card','看導覽卡','Guide card','ガイドカード','안내 카드');
+d('tour_auto','跟著走','Follow','ついて歩く','따라 걷기');
+d('tour_walk','我用走的','I’ll walk','歩いて行く','걸어갈게요');
+d('tour_train','搭火車到{s}','Train to {s}','{s}まで列車で','{s}까지 기차로');
+d('tour_jump','直接過去','Go straight there','すぐ移動','바로 이동');
+d('tour_say_first','歡迎！第一站是「{n}」。看完導覽卡，就跟我出發吧！','Welcome! Our first stop is {n}. Have a look at the card, then follow me!','ようこそ！最初のスポットは「{n}」。カードを見たら出発しよう！','환영해요! 첫 번째 명소는 「{n}」이에요. 카드를 보고 같이 출발해요!');
+d('tour_say_at','到了！這裡是「{n}」。','Here we are: {n}.','着いたよ！ここが「{n}」。','도착! 여기가 「{n}」이에요.');
+d('tour_say_lead','往「{n}」走囉，跟著地上的腳印！','Off to {n} — follow the paw prints!','「{n}」へ出発、足あとについてきてね！','「{n}」 쪽으로 가요. 발자국을 따라와요!');
+d('tour_say_far','下一站「{n}」比較遠，搭火車到{s}最快！','{n} is a fair way off — the train to {s} is quickest!','次の「{n}」は少し遠いから、{s}まで列車が早いよ！','다음 명소 「{n}」까지는 좀 멀어요. {s}까지 기차가 제일 빨라요!');
+d('tour_say_done','全程走完囉！想聽更多在地故事，就跟真人導遊走一趟吧。','That’s the whole route! For more local stories, walk it with a real guide.','全コース完歩！もっと地元の話を聞くなら、本物のガイドと歩いてみて。','전체 코스 완주! 더 많은 이야기는 실제 가이드와 함께 들어 보세요.');
+d('tour_reward','走完全程，獲得 {n} 小羊幣！','Route complete: +{n} sheep coins!','完歩ボーナス：ひつじコイン +{n}！','완주 보너스: 양 코인 +{n}!');
+d('tour_cta_h','想跟真人導遊走一趟？','Walk it with a real guide?','本物のガイドと歩いてみる？','실제 가이드와 걸어 볼까요?');
+d('tour_cta_p','在地導覽會帶你走真實路線，聽更多地方故事。','Local guides lead the real route and tell many more stories.','地元ガイドが実際のルートを案内し、もっと多くの話を聞かせてくれます。','현지 가이드가 실제 코스를 안내하며 더 많은 이야기를 들려줘요.');
+d('tour_cta_btn','看活動資訊・報名','Event info & sign-up','イベント情報・申込','행사 정보·신청');
+d('tour_cta_note','連到新北市觀光旅遊網的活動頁（不是本網站）。行程、日期與報名方式，以主辦單位公告為準。','Opens the New Taipei City tourism event page (not part of this site). Dates, routes and sign-up are as announced by the organizer.','新北市観光旅遊網のイベントページが開きます（本サイトとは別）。日程・ルート・申込方法は主催者の発表に従ってください。','신베이시 관광 여행망의 행사 페이지가 열려요(이 사이트와 별개). 일정·코스·신청 방법은 주최 측 공지를 따라 주세요.');
+d('credits','地圖資料 © OpenStreetMap 貢獻者（ODbL）・部分座標參考維基百科・實景照片來自 Wikimedia Commons（各照片標示作者與 CC 授權）・3D 引擎 three.js（MIT）・字型 Noto Sans（OFL）。本網站不是台鐵、新北市政府或活動主辦單位的官方網站；店家與景點名稱僅作介紹。','Map data © OpenStreetMap contributors (ODbL) · some coordinates from Wikipedia · photos from Wikimedia Commons (author and CC licence under each) · 3D engine three.js (MIT) · fonts Noto Sans (OFL). This is not an official site of Taiwan Railway, the New Taipei City Government or any event organizer; shop and place names are used only to introduce them.','地図データ © OpenStreetMap 貢献者（ODbL）・一部の座標はウィキペディア参照・写真は Wikimedia Commons（各写真に作者とCCライセンスを記載）・3Dエンジン three.js（MIT）・フォント Noto Sans（OFL）。本サイトは台湾鉄路、新北市政府、イベント主催者の公式サイトではありません。店名・スポット名は紹介のためにのみ使用しています。','지도 데이터 © OpenStreetMap 기여자(ODbL) · 일부 좌표는 위키백과 참고 · 사진은 Wikimedia Commons(각 사진에 작가와 CC 라이선스 표시) · 3D 엔진 three.js(MIT) · 글꼴 Noto Sans(OFL). 이 사이트는 타이완 철도, 신베이시 정부, 행사 주최 측의 공식 사이트가 아니에요. 상점·명소 이름은 소개 목적으로만 사용해요.');
+
 d('brand_route','菁桐 ─ 十分','Jingtong ─ Shifen','菁桐 ─ 十分','징퉁 ─ 스펀');
 d('aria_scene','平溪線 3D 互動地圖：用方向鍵或 WASD 讓小羊走路','Pingxi Line 3D map. Walk the sheep with WASD or the arrow keys.','平渓線3Dマップ。WASDか矢印キーでひつじを動かします。','핑시선 3D 지도. WASD나 방향키로 양을 움직여요.');
 d('aria_tools','地圖工具','Map tools','マップの操作','지도 도구');
@@ -1450,6 +1547,12 @@ const PI={
  wg_trail:{en:['Lingjiaoliao Trail','A forest path from Wanggu to Lingjiao that takes about 1 hour 40 minutes. It is gentle, with rope-net ladders and woods along the way.','In spring, a trail carpeted with white tung blossoms','Great for first-time hikers'],
   ja:['嶺脚寮歩道','望古から嶺脚へ続く山道で、全行程は約1時間40分。傾斜はゆるやかで、途中にロープのはしごや森があります。','春は白いアブラギリの花が散り敷く花の道','初めての山歩きにぴったり'],
   ko:['링자오랴오 산책로','왕구에서 링자오까지 이어지는 숲길로 약 1시간 40분 걸려요. 경사가 완만하고 중간에 그물 사다리와 숲이 있어요.','봄이면 하얀 유동꽃이 깔리는 꽃길','처음 걷는 사람에게 딱 좋은 길']},
+ lj_street:{en:['Lingjiao Old Street','A quiet little village beside Lingjiao Station. The station is unstaffed, and its single platform curves in a gentle arc, earning it the nickname “Smiling Station”. Follow the lane and old street from the station and you reach the Tsai Family Mansion and Lingjiao Waterfall in a few minutes.','The platform that curves like a smile','A quiet railway village, the start of a Lingjiao walk'],
+  ja:['嶺腳老街','嶺腳駅のそばにある素朴な小さな村です。嶺腳駅は無人駅で、片側だけのホームがゆるやかに弧を描くことから「微笑み駅」と呼ばれています。駅横の小道と老街を歩けば、数分で蔡家洋楼と嶺腳瀑布に着きます。','笑顔のように弧を描くホーム','静かな鉄道の村、嶺腳散策の起点'],
+  ko:['링자오 옛거리','링자오역 옆의 소박한 작은 마을이에요. 링자오역은 무인역이고, 한쪽뿐인 승강장이 부드러운 곡선을 그려 ‘미소 역’이라고도 불려요. 역 옆 골목과 옛거리를 따라 몇 분만 걸으면 차이씨 양옥과 링자오 폭포에 닿아요.','미소처럼 휘어진 승강장','조용한 철길 마을, 링자오 산책의 출발점']},
+ lj_falls:{en:['Lingjiao Waterfall','A curtain waterfall on the Keelung River near Lingjiao Station, the second-largest in Pingxi. The river spills over a horseshoe of sandstone whose foot has worn back into a long, deep grotto, above a broad jade-green pool.','A water curtain in front of the grotto, over a jade pool','A hidden waterfall a short walk from Lingjiao Station','Swimming and playing in the pool have been banned since 2020 — enjoy it from the bank.'],
+  ja:['嶺腳瀑布','嶺腳駅近く、基隆河にかかるカーテン状の滝で、平渓で2番目に大きな滝です。馬蹄形の砂岩の崖から水が落ち、崖の下は深くえぐれた岩窟が続き、その前に広いエメラルド色の滝つぼが広がります。','岩窟の前の水のカーテンと緑の滝つぼ','嶺腳駅から歩いて行ける秘境の滝','2020年から滝つぼでの水遊び・遊泳は禁止。岸から眺めましょう。'],
+  ko:['링자오 폭포','링자오역 근처 지룽강에 있는 커튼형 폭포로, 핑시에서 두 번째로 큰 폭포예요. 말발굽 모양의 사암 절벽에서 물이 떨어지고, 절벽 아래는 깊게 패인 바위굴이 길게 이어지며 그 앞에 넓은 비취색 소가 펼쳐져요.','바위굴 앞의 물 커튼과 비취색 소','링자오역에서 걸어갈 수 있는 숨은 폭포','2020년부터 소에서 물놀이·수영이 금지됐어요. 물가에서 감상하세요.']},
  lj_tsai:{en:['Tsai Family Mansion','A red-brick old house by Lingjiao Station. It is the stop’s best-known landmark and has appeared in TV dramas.','Red-brick mansion and curved track','Where the Lingjiaoliao Trail ends'],
   ja:['蔡家洋楼','嶺脚駅のそばにある赤レンガの古い邸宅で、この駅いちばんのシンボル。ドラマのロケ地にもなりました。','赤レンガの洋館とカーブした線路','嶺脚寮歩道のゴール'],
   ko:['차이씨 양옥','링자오역 옆의 붉은 벽돌 고택으로, 이 역의 대표 랜드마크이자 드라마 촬영지였어요.','붉은 벽돌 양옥과 굽은 철길','링자오랴오 산책로의 종점']},
@@ -1486,6 +1589,12 @@ const PI={
  px_shelter:{en:['Pingxi air-raid shelters','During World War II, residents dug five caves into the hillside near Guanyin Rock to hide from air raids, running inside when the warning bell rang. Today visitors can walk in and take photos.','Step into a wartime shelter','Learn the old street’s wartime story'],
   ja:['平渓防空壕','第二次世界大戦中、住民は観音巌近くの山肌に5つの洞穴を掘り、空襲警報の鐘が鳴ると中へ避難しました。今は観光客が中に入って写真を撮れます。','戦時中の避難壕に入ってみる','老街の戦争の記憶を知る'],
   ko:['핑시 방공호','2차 세계대전 때 주민들이 관음암 근처 산비탈에 동굴 다섯 개를 파서, 공습 경보 종이 울리면 그 안으로 피했어요. 지금은 여행자들이 들어가 보고 사진을 찍을 수 있어요.','전쟁 때의 대피 동굴에 들어가 보기','옛거리의 전쟁 기억 알아보기']},
+ px_guanyin:{en:['Guanyin Rock (Guanyinyan)','A small temple built against the rock face high above Pingxi Old Street, a minute or two’s climb from the old postbox. Its Guanyin is carved from stone and set right into the rock, and the terrace in front looks out over Pingxi and Shidi villages. Next door, a red iron door leads into the Eight Immortals Cave.','A stone Guanyin set into the rock','The lookout terrace at the top of the old street'],
+  ja:['観音巌','平渓老街の高台、岩壁に寄り添うように建つ小さな廟で、古いポストから1〜2分上ればすぐです。本尊の観音様は石彫りで、岩にまるごとはめ込まれています。廟前のテラスからは平渓と石底の二つの村が見渡せ、隣には赤い鉄の扉の八仙洞があります。','岩壁にはめ込まれた石の観音','老街でいちばん高い展望テラス'],
+  ko:['관음암','핑시 옛거리 높은 곳, 바위벽에 기대어 지은 작은 사당으로 오래된 우체통에서 1~2분만 올라가면 돼요. 모시는 관음상은 돌로 조각해 바위에 통째로 박아 넣었어요. 사당 앞 테라스에서는 핑시와 스디 두 마을이 내려다보이고, 옆에는 빨간 철문의 팔선동이 있어요.','바위에 박힌 돌 관음상','옛거리에서 가장 높은 전망 테라스']},
+ px_bell:{en:['Air-raid Bell Pavilion','A small pavilion on the trail up the hill behind Guanyin Rock, with a big bell hanging inside. Late in World War II, under Japanese rule, it warned of air raids — when it rang, people ran into the nearby shelters. Now called the “Peace Bell”, visitors pull the rope and ring it for good luck.','Pull the rope and ring the Peace Bell','The trail’s high point, tied to the shelters’ wartime story','Its spot in the game is approximate: the real pavilion is on the hillside behind Guanyin Rock, about 5 minutes up a bamboo trail.'],
+  ja:['警報鐘亭','観音巌の裏山の遊歩道にある小さなあずまやで、大きな鐘が吊るされています。日本統治時代、第二次世界大戦末期には空襲を知らせる鐘で、鳴ると住民は近くの防空壕へ逃げ込みました。今は「平安の鐘」と呼ばれ、綱を引いて鐘を鳴らし、祈願できます。','綱を引いて平安の鐘を鳴らす','遊歩道の最高地点、防空壕の歴史とつながる','ゲーム内の位置はおおよそです。実際のあずまやは観音巌の裏の山腹にあり、竹林の遊歩道を約5分登ります。'],
+  ko:['경보종 정자','관음암 뒷산 산책로에 있는 작은 정자로, 큰 종이 매달려 있어요. 일제강점기 제2차 세계대전 말기에는 공습을 알리는 종이었고, 종이 울리면 주민들은 근처 방공호로 피했어요. 지금은 ‘평안의 종’이라 불리며, 줄을 당겨 종을 치고 소원을 빌 수 있어요.','줄을 당겨 평안의 종 치기','산책로의 가장 높은 곳, 방공호의 전쟁 이야기와 연결','게임 속 위치는 대략적이에요. 실제 정자는 관음암 뒤 산비탈에 있고, 대나무 숲길을 5분쯤 올라가야 해요.']},
  px_meiyu:{en:['Meiyu Sky Lantern Workshop','A small workshop that hand-makes sky lanterns from fabric left over from qipao tailoring; every lantern in the shop is made by hand.','Small lanterns made from qipao fabric','Take home a handmade lantern'],
   ja:['美玉天灯製作所','チャイナドレスの余り布で天灯を手作りする小さな工房。店の天灯はひとつひとつ手作りです。','チャイナドレスの布で作る小さな天灯','手作りの天灯をおみやげに'],
   ko:['메이위 천등 공방','치파오를 짓고 남은 천으로 천등을 손수 만드는 작은 공방이에요. 가게의 천등은 하나하나 직접 만든 거예요.','치파오 천으로 만든 작은 천등','손으로 만든 천등을 기념품으로']},
@@ -1639,7 +1748,7 @@ const PIN_GROUPS={food:{c:'#E0702B',k:'grp_food',ic:'<path d="M1.5 7.5h13a6.5 6.
   culture:{c:'#2F6FB0',k:'grp_culture',ic:'<path d="M8 .8l7.2 4H.8z"/><rect x="2" y="6" width="2.2" height="6"/><rect x="6.9" y="6" width="2.2" height="6"/><rect x="11.8" y="6" width="2.2" height="6"/><rect x=".8" y="13" width="14.4" height="2.2"/>'},
   bus:{c:'#1F7A8C',k:'grp_bus',ic:'<rect x="2.5" y="1.2" width="11" height="11.3" rx="2.2"/><rect x="4" y="2.8" width="8" height="4.4" rx=".6" fill="var(--pc)"/><circle cx="5.2" cy="14" r="1.5"/><circle cx="10.8" cy="14" r="1.5"/>'},
   shop:{c:'#8A63C9',k:'grp_shop',ic:'<path d="M2.6 5.2h10.8L12.4 15H3.6z"/><path d="M5.4 5.2a2.6 2.6 0 0 1 5.2 0" fill="none" stroke="currentColor" stroke-width="1.5"/>'}};
-const VIEW_KEYS=new Set(['sf_street','sf_jingan','sf_siguang','sf_guanpu','sf_eyeglass','sf_falls','wg_qinghe','wg_falls','wg_trail','px_street','px_shidi','px_xiaozi']);
+const VIEW_KEYS=new Set(['lj_falls','px_bell','sf_street','sf_jingan','sf_siguang','sf_guanpu','sf_eyeglass','sf_falls','wg_qinghe','wg_falls','wg_trail','px_street','px_shidi','px_xiaozi']);
 const SHOP_KEYS=new Set(['sf_lanternshop','px_meiyu','px_pingan','jt_story','jt_yijian','jt_bamboo','jt_police']);
 function poiGroup(p){if(p.cat==='美食'||p.buy)return 'food';if(p.cat==='交通')return 'bus';if(VIEW_KEYS.has(p.key)||p.cat==='步道')return 'view';if(SHOP_KEYS.has(p.key)||p.cat==='店家')return 'shop';return 'culture';}
 const CAT_COLORS={'景點':'#3E8E7E','美食':'#D4552F','店家':'#9E7BCB','車站':'#2F5F86','步道':'#7A9A3E','特色':'#C9962E','交通':'#1F7A8C'};
@@ -1730,6 +1839,8 @@ const POIS=[
   {key:'wg_falls',zone:'wanggu',cat:'景點',name:'望古瀑布',at:{geo:[25.03485,121.75869]},model:'smallfall',ly:4.2,reach:5,desc:'從車站步行約 5 分鐘到步道口，再走約 20 分鐘就到。潭水碧綠清澈，四周都是森林。',sig:'3 到 5 月傍晚的螢火蟲',why:'人少又安靜的祕境瀑布',tip:'潭水很深、曾發生溺水意外，只在溪邊泡腳，不要下水。'},
   {key:'wg_trail',zone:'wanggu',cat:'步道',name:'嶺腳寮步道',at:{rail:[-15,-3.4]},model:'trailsign',ly:2.4,desc:'從望古走到嶺腳的山徑，全程約 1 小時 40 分，坡度平緩，沿途有網繩梯和森林。',sig:'春天落滿白色油桐花的桐花步道',why:'很適合第一次走步道的新手'},
   {key:'lj_tsai',zone:'lingjiao',cat:'景點',name:'蔡家洋樓',at:{geo:[25.03094,121.74871]},model:'brickhouse',ly:3.6,desc:'嶺腳站旁的紅磚老宅，是這一站最具代表性的地標，也曾是偶像劇取景地。',sig:'紅磚洋樓與弧形鐵道',why:'走完嶺腳寮步道的終點'},
+  {key:'lj_street',zone:'lingjiao',cat:'景點',name:'嶺腳老街',at:{xz:[-51.5,45.25]},model:'none',ly:2.4,reach:3.6,desc:'嶺腳車站旁的純樸小村落。嶺腳站是無人管理的小站，單邊月台彎成一道弧線，被叫做「微笑車站」；沿著車站旁的小路與老街走，幾分鐘就到蔡家洋樓和嶺腳瀑布。',sig:'彎成微笑弧線的月台',why:'安靜的鐵道小村，走訪嶺腳的起點'},
+  {key:'lj_falls',zone:'lingjiao',cat:'景點',name:'嶺腳瀑布',at:{geo:[25.028083,121.748194]},coord:'wiki',model:'ljfalls',ly:2.6,reach:7,desc:'嶺腳站附近、基隆河上的簾幕式瀑布，是平溪第二大的瀑布。河水從馬蹄形的砂岩崖壁落下，崖底被沖刷出一整排深凹的石窟，下方是一大片碧綠的水潭。',sig:'石窟前的水簾與翠綠深潭',why:'離嶺腳站不遠的秘境瀑布',tip:'2020 年起水潭禁止戲水、游泳，請在岸邊欣賞就好。'},
   {key:'px_station',zone:'pingxi',cat:'車站',name:'平溪車站',at:{rail:[.5,-3.1]},model:'station',ly:4.2,desc:'出站往下走就是平溪老街，火車駛過老街上方的鐵道橋就在附近。',sig:'站在月台邊看鐵道橋',why:'逛老街、爬孝子山都從這裡出發',coord:'zone'},
   {key:'px_street',zone:'pingxi',cat:'景點',name:'平溪老街・鐵道橋',at:{street:[0,0]},model:'none',ly:3.6,desc:'老街沿著山坡而建，平溪線的鐵道橋就跨在老街上方。火車經過時，整條街都聽得到轟隆聲。',sig:'火車從頭頂開過的畫面',why:'在老街吃小吃、等火車經過'},
   {key:'px_sausage',buy:{p:50,f:'stick',c:'#A8322A',zh:'炭烤香腸',en:'Grilled sausage',ja:'炭火焼きソーセージ',ko:'숯불 소시지'},zone:'pingxi',cat:'美食',name:'鐵道熱腸',at:{street:[1.95,-1.25]},model:'stall',color:'#C8402E',ly:2.5,desc:'老街上的人氣香腸攤，炭烤香腸香氣濃厚，常常要排隊。',sig:'大腸包小腸、炭烤香腸、雞排',why:'來平溪必吃的一根香腸'},
@@ -1741,6 +1852,8 @@ const POIS=[
   {key:'px_postbox',zone:'pingxi',cat:'景點',name:'平溪郵局・全台最老郵筒',at:{street:[3.3,-1.45]},model:'postoffice',ly:2.6,desc:'平溪郵局門口的圓筒型鑄鐵郵筒，被稱為全台最老、至今仍在使用的郵筒。郵局早年是服務礦工的三等郵便所，因為地處偏遠又有階梯，老郵筒才保留了下來。',sig:'寄一張明信片給自己',why:'看看全台最老的現役郵筒'},
   {key:'px_shidi',zone:'pingxi',cat:'景點',name:'石底橋',at:{xz:[-94.9,71.3]},model:'none',ly:2.6,reach:4,desc:'橫跨基隆河、通往平溪老街的橋，電影《那些年，我們一起追的女孩》男主角向女主角告白的場景就在這裡。',sig:'電影裡的告白場景',why:'從橋頭走進老街'},
   {key:'px_shelter',zone:'pingxi',cat:'景點',name:'平溪防空洞',at:{xz:[-99.6,64.2]},model:'cave',ly:2.8,reach:4,desc:'二次大戰時，居民在觀音巖附近的山壁挖出 5 個洞穴躲避空襲，聽到警報鐘聲就躲進洞裡。現在遊客可以走進去看看、拍照。',sig:'走進戰時的避難洞',why:'認識老街的戰爭記憶'},
+  {key:'px_guanyin',zone:'pingxi',cat:'景點',name:'觀音巖',at:{geo:[25.025567,121.738083]},coord:'wiki',model:'none',ly:2.7,reach:4,desc:'平溪老街高處、靠著岩壁蓋的小廟，從老郵筒往上走一兩分鐘就到。主祀的觀音是石雕的，整尊嵌在岩石裡；廟前平台可以遠眺平溪、石底兩個村子，旁邊還有紅色鐵門的八仙洞。',sig:'嵌在岩壁裡的石觀音',why:'老街最高處的眺望平台'},
+  {key:'px_bell',zone:'pingxi',cat:'景點',name:'警報鐘亭',at:{xz:[-101.25,65.15]},model:'none',ly:4.2,reach:4.5,desc:'觀音巖後山步道上的小涼亭，掛著一口大鐘。日治時期二戰末期用來警告空襲，鐘聲一響，居民就躲進附近的防空洞；現在改稱「平安鐘」，遊客可以拉繩敲鐘祈福。',sig:'拉繩敲響平安鐘',why:'步道制高點，連著防空洞的戰爭記憶',tip:'遊戲裡的位置是示意：實際的涼亭在觀音巖後方的山坡上，沿竹林步道往上走約 5 分鐘。'},
   {key:'px_meiyu',zone:'pingxi',cat:'店家',name:'美玉天燈製作所',at:{street:[-2.5,-1.42]},model:'lanternshop',ly:3.2,desc:'用做旗袍剩下的布料手工製作天燈的小工坊，店裡的天燈都是一盞一盞親手做的。',sig:'旗袍布做的小天燈',why:'帶一盞手工天燈回家'},
   {key:'px_mishidi',buy:{p:100,f:'cup',c:'#6B4A35',zh:'手沖咖啡',en:'Pour-over coffee',ja:'ハンドドリップコーヒー',ko:'핸드드립 커피'},zone:'pingxi',cat:'店家',name:'覓石底',at:{street:[2.1,1.43]},model:'shop',color:'#3E6FA8',wall:'#EDE6D8',ly:3.2,desc:'以平溪舊地名「石底」命名的文創空間，設在一棟約 60 年的老屋裡，有藍染、押花、手抄紙體驗，也能坐在窗邊喝手沖咖啡、看火車經過。',sig:'藍染與手抄紙體驗',why:'窗邊看火車的手沖咖啡'},
   {key:'px_pingan',zone:'pingxi',cat:'店家',name:'平安嚴選',at:{rail:[3.7,-3.1]},model:'shop',color:'#5E8B5A',ly:3.2,desc:'平溪車站旁、和平溪區農會合作的伴手禮店，賣平溪茶、蜂蜜、山藥、珠蔥等在地農產。',sig:'平溪茶與在地農產',why:'把平溪的味道帶回家'},
@@ -1846,9 +1959,33 @@ TER.dx=(TER.x1-TER.x0)/(TER.nx-1);TER.dz=(TER.z1-TER.z0)/(TER.nz-1);
 let HGT;
 function riverW(s){let w=.5+.42*smooth(30,470,s);w+=1.5*smooth(14,2,Math.abs(s-SW));if(s>SW)w=Math.max(w,1.9);return w;}
 let ES=1e9;   // the Eyeglass Cave falls: below it the river runs a metre lower until it plunges over Shifen Falls
-const riverBed=s=>s>=SW?-5.6:s<ES?-0.95:-2.0;
-const riverSurf=s=>s>=SW?-4.75:s<ES?-0.38:-1.43;
+let LS=-1e9;   // 嶺腳瀑布: where the river pours over its brink (set in buildPaths from the surveyed cliff)
+// at 嶺腳 the level upper river steps down: a lip held up a touch, a drop of about a metre into a deep pool, then easing back to its old level
+const ljD=s=>{const d=s-LS;if(d<-10||d>44)return 0;if(d<0)return .08*smooth(-10,0,d);if(d<3.6)return -1.0;return -1.0*(1-smooth(3.6,44,d));};
+const riverBed0=s=>s>=SW?-5.6:s<ES?-0.95:-2.0;
+const riverBed=s=>s>=SW?-5.6:s<ES?-0.95+ljD(s)-(s>=LS-.6&&s<LS+8?.45*(1-smooth(3.5,8,s-LS)):0):-2.0;
+const riverSurf=s=>s>=SW?-4.75:s<ES?-0.38+ljD(s):-1.43;
 const WGF={ok:false};   // the Wanggu falls grotto, set in buildPaths
+// 嶺腳瀑布 (Lingjiao Falls): the surveyed brink, OSM natural=cliff 「嶺腳石窟瀑布」 (way 508549590), west → east
+const LJ_CLIFF=[[121.7478039,25.0282978],[121.747833,25.0284118],[121.7478703,25.0284868],[121.7479765,25.0285493],[121.7480608,25.0285866],[121.7481705,25.0286321],[121.7482757,25.028642],[121.7484124,25.0286464],[121.7484898,25.0286486],[121.7486701,25.0286661],[121.7487221,25.0286606]];
+const LJ={ok:false};let LJ_OFF=false;let HGT0=null,HGTN=null;
+// 觀音巖 (OSM way 281261986): its long axis runs about 20° east of north and the front looks out north-northeast over the old street
+const GUANYIN={geo:[25.025567,121.738083],yaw:2.79};
+// 警報鐘亭 (平安鐘): on the knoll behind 觀音巖 and the shelter caves. Its exact spot is not surveyed, so it stands where the trail descriptions put it
+const BELL={x:-101.25,z:65.15,r:1.5,top:2.75};
+const LMK=[{x:BELL.x,z:BELL.z,r:BELL.r+.3}];   // landmark footprints kept clear of trees and ground cover (filtered after the dice)
+function lmKeep(x,z,pad=0){
+  if(LJ.ok){const dx=x-LJ.cx,dz=z-LJ.cz;if(dx*dx+dz*dz<90){const c=LJ.cliff.closest(x,z);
+    if(c.s<LJ.c1+.3){if(c.d<1.75+pad)return true;const q=LJ.cliff.at(c.s);if(((x-q.x)*q.nx+(z-q.z)*q.nz)*LJ.sg>0&&c.d<4.3+pad)return true;}}}
+  for(const k of LMK)if(Math.hypot(x-k.x,z-k.z)<k.r+pad)return true;return false;}
+// things rolled on the old ground (HGT0) drop out of the landmarks and settle onto the new ground (HGTN)
+function ljFix(L,pad=.15){if(!HGTN)return;const k=[];for(const q of L){if(lmKeep(q.x,q.z,pad))continue;
+    if(HGTN!==HGT&&q.y!=null){const a=HGT;const h0=heightAt(q.x,q.z);HGT=HGTN;const h1=heightAt(q.x,q.z);HGT=a;if(h1!==h0)q.y+=h1-h0;}k.push(q);}
+  L.length=0;L.push(...k);}
+// the river by 嶺腳瀑布: its own level for anyone wading (null elsewhere; on the gorge floor below the brink, no wading level at all)
+function ljWade(x,z){if(!LJ.ok)return null;const dx=x-LJ.cx,dz=z-LJ.cz;if(dx*dx+dz*dz>2500)return null;
+  if(dx*dx+dz*dz<81){const c=LJ.cliff.closest(x,z);const q=LJ.cliff.at(c.s);if(((x-q.x)*q.nx+(z-q.z)*q.nz)*LJ.sg>0&&c.d<5.5)return -9;}
+  const c=RIVER.closest(x,z);if(c.s<LS-15||c.s>LS+45||c.d>riverW(c.s)+3)return null;return riverSurf(c.s);}
 function railY(s){return 0.2+1.55*smooth(13,6,Math.abs(s-S_RAISE));}
 function heightAt(x,z){
   const fx=(x-TER.x0)/TER.dx,fz=(z-TER.z0)/TER.dz;
@@ -2089,6 +2226,14 @@ function buildPaths(){
   const wf=geo(...WATERFALL_GEO);SW=RIVER.closest(wf.x,wf.z).s;
   {const g=geo(25.04893,121.78487);const w=warpPt(g.x,g.z);let es=RIVER.closest(w.x,w.z).s;for(let k=0;k<40;k++){const q=RIVER.at(es);if(RAIL.closest(q.x,q.z).d>riverW(es)+5)break;es-=.5;}ES=Math.min(es,SW-6);}   // far enough above the railway bridge that its face can be seen
   {const b=geo(...PX_BRIDGE_GEO);S_CROSS=RAIL.closest(b.x,b.z).s;}S_RAISE=(S_PX+S_CROSS)/2;
+  // 嶺腳瀑布: where the surveyed brink crosses the river; the gorge below it opens only as far as the railway embankment allows
+  {const cp=densePathXZ(LJ_CLIFF.map(([lo,la])=>{const g=geo(la,lo);return warpPt(g.x,g.z);}),.15);
+   let bs=0,bd=1e9;for(let s=0;s<=cp.len;s+=.02){const q=cp.at(s);const c=RIVER.closest(q.x,q.z);if(c.d<bd){bd=c.d;bs=s;LS=c.s;}}
+   const rq=RIVER.at(LS),kq=cp.at(bs);const sg=Math.sign(kq.nx*rq.tx+kq.nz*rq.tz)||1;
+   let c0=0,c1=cp.len;for(let s=bs;s<=cp.len;s+=.05){const q=cp.at(s);if(RAIL.closest(q.x,q.z).d<2.6){c1=s;break;}}
+   for(let s=bs;s>=0;s-=.05){const q=cp.at(s);if(RAIL.closest(q.x,q.z).d<2.6){c0=s;break;}}
+   const pc=RIVER.at(LS+2.4);
+   Object.assign(LJ,{ok:true,cliff:cp,sg,cs:bs,c0,c1,px:pc.x,pz:pc.z,ptx:pc.tx,ptz:pc.tz,pa:1.8,pb:2.4,floor:-1.02,cx:rq.x,cz:rq.z});}
   parseOSM();
   // the landing at each end of a suspension bridge and the first few steps off it stay open: no houses, stalls, poles or trees
   for(const r of OSMR){if(!r.sus)continue;const A=r.pts[0],B=r.pts[r.pts.length-1];const L=Math.hypot(B.x-A.x,B.z-A.z)||1;const tx=(B.x-A.x)/L,tz=(B.z-A.z)/L;
@@ -2142,13 +2287,28 @@ function terrainSample(x,z){
   if(raised>.05)ek*=smooth(1.9,2.9,Math.abs(lc.s-S_CROSS));
   if(ek>0)h=lerp(h,ry-.12,ek);
   const wr=riverW(rc.s);const t=1-smooth(wr*.5,wr+1.15,rc.d);
-  if(t>0)h=lerp(h,riverBed(rc.s),t);
+  let lj=0;   // how much of 嶺腳瀑布's gorge (or its deepened river below) cuts in here: those banks are bare rock
+  if(t>0){const b=LJ_OFF?riverBed0(rc.s):riverBed(rc.s);if(!LJ_OFF&&LJ.ok)lj=smooth(.1,.5,t*(riverBed0(rc.s)-b));h=lerp(h,b,t);}
+  if(LJ.ok&&!LJ_OFF){const ox=x-LJ.cx,oz=z-LJ.cz;if(ox*ox+oz*oz<72){const h1=h;h=ljGorge(x,z,h,lc.d,dLoc);lj=Math.max(lj,LJK,smooth(.08,.4,h1-h));}}
   if(SPROAD.ready){const c=nearSpRoad(x,z,4.4);if(c)h=lerp(h,spRoadH(c.s),1-smooth(1.6,4.4,c.d));}
   if(SPACEPORT.h!=null){const ds=Math.hypot(x-SPACEPORT.x,z-SPACEPORT.z);if(ds<SPACEPORT.R+7)h=lerp(h,SPACEPORT.h,smooth(SPACEPORT.R+7,SPACEPORT.R+.5,ds));}
   if(WGF.ok){const ox=x-WGF.cx,oz=z-WGF.cz;const r=Math.hypot(ox,oz);if(r<17){const fwd=ox*WGF.dx+oz*WGF.dz,lat=-ox*WGF.dz+oz*WGF.dx;const ca=fwd/(r||1);
     const k=smooth(1.85,3.3,r)*(1-smooth(9,16,r))*smooth(-.62,-.05,ca)*smooth(w0+1.4,w0+4.6,lc.d);   // the hillside never climbs over the railway
     if(k>0){let tgt=3.9+Math.max(0,fwd)*.22;if(fwd>1.4)tgt-=(1-smooth(.3,1.0,Math.abs(lat)))*.55*smooth(1.6,2.6,fwd);h=Math.max(h,lerp(h,tgt,k));}}}
-  return {h,m,rd:rc.d,wr,dTown,dT,ld:lc.d};
+  return {h,m,rd:rc.d,wr,dTown,dT,ld:lc.d,lj};
+}
+// the gorge below 嶺腳瀑布: a rock floor at the foot of the horseshoe, a deep pool in front of the fall, closing back to the old banks downstream
+let LJK=0;
+function ljGorge(x,z,h,ld,dLoc){LJK=0;
+  const c=LJ.cliff.closest(x,z);const q=LJ.cliff.at(c.s);const sd=((x-q.x)*q.nx+(z-q.z)*q.nz)*LJ.sg;
+  if(sd<=0)return h;
+  const past=Math.max(0,c.s-LJ.c1,LJ.c0-c.s);
+  const k=smooth(0,.45,sd)*(1-smooth(3.2,5.4,c.d+past*1.5))*smooth(2.2,3.4,ld)*smooth(-.4,1,dLoc);
+  if(k<=0)return h;LJK=k;
+  let t=LJ.floor+.1*(vnoise(x*.9+5.1,z*.9-2.7)-.5);
+  const px=x-LJ.px,pz=z-LJ.pz;const al=px*LJ.ptx+pz*LJ.ptz,lat=-px*LJ.ptz+pz*LJ.ptx;const e=Math.hypot(lat/LJ.pa,al/LJ.pb);
+  if(e<1.06)t=lerp(-2.15,t,smooth(.68,1.06,e));
+  return lerp(h,Math.min(h,t),k);
 }
 let TERMESH,TERTEX=null,TERCOL=null;const TERINFO={};
 const HTEX={value:null},HTB={value:new THREE.Vector4(0,0,1,1)},GAO={value:1};   // the height field as a texture: walls, posts and trunks darken where they meet the ground
@@ -2170,8 +2330,14 @@ function buildTerrain(){
     if(s.dTown<1)c.lerp(COL.pave,.5*smooth(1,-4,s.dTown));
     if(s.rd<s.wr+1.9&&s.h>-.45)c.lerp(COL.bank,smooth(s.wr+1.9,s.wr+.3,s.rd));
     if(s.h<-.45)c.copy(s.rd<s.wr*.95?COL.bed:COL.rock);
+    if(s.lj>0&&s.rd>s.wr*.95)c.lerp(COL.rock,smooth(0,.35,s.lj)*.9);
     col[k*3]=c.r;col[k*3+1]=c.g;col[k*3+2]=c.b;
   }
+  // the same ground without 嶺腳瀑布's gorge and its river step: what the towns, trees and grass are rolled on, so not one of their dice changes (see boot)
+  HGT0=HGT.slice();
+  if(LJ.ok){let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(let s=LS-16;s<=LS+46;s+=1){const q=RIVER.at(s);x0=Math.min(x0,q.x);x1=Math.max(x1,q.x);z0=Math.min(z0,q.z);z1=Math.max(z1,q.z);}
+    x0=Math.min(x0,LJ.cx-9)-3;x1=Math.max(x1,LJ.cx+9)+3;z0=Math.min(z0,LJ.cz-9)-3;z1=Math.max(z1,LJ.cz+9)+3;
+    LJ_OFF=true;for(let j=0;j<nz;j++){const z=TER.z0+j*TER.dz;if(z<z0||z>z1)continue;for(let i=0;i<nx;i++){const x=TER.x0+i*TER.dx;if(x<x0||x>x1)continue;HGT0[j*nx+i]=terrainSample(x,z).h;}}LJ_OFF=false;}
   // second pass, now the whole height field is known: crowns catch the light and gaps fall dark, gullies are deeper green,
   // ridges drier and paler, patches of lighter acacia and bamboo, and bare sandstone where the slope is too steep for trees
   {const DEEP=new THREE.Color('#47663F'),DRY=new THREE.Color('#9EAE6C'),PATCH=new THREE.Color('#93AC62'),ROCKF=new THREE.Color('#8E8670'),ROCKD=new THREE.Color('#6F6A5A');
@@ -2285,9 +2451,12 @@ const waterMat=(map,order)=>{const m=new THREE.MeshBasicMaterial({map,vertexColo
 const addW=(g,m)=>{const o=new THREE.Mesh(g,m);o.renderOrder=m.userData.order;scene.add(o);return o;};
 function buildWater(){
   WATERMAT=new THREE.MeshPhongMaterial({color:'#84B6C5',specular:'#5C6F73',shininess:140,transparent:true,opacity:.9});WATERMAT.userData.grain='water';
-  scene.add(ribbon(RIVER,0,ES,1,s=>riverW(s)+.36,s=>riverSurf(Math.min(s,ES-.01)),WATERMAT));
+  // above 嶺腳瀑布's brink, then from its pool (widened into a broad basin) down to the Eyeglass Cave
+  scene.add(ribbon(RIVER,0,LS-.2,1,s=>riverW(s)+.36,s=>riverSurf(Math.min(s,LS-.3)),WATERMAT));
+  scene.add(ribbon(RIVER,LS-.7,ES,1,s=>riverW(s)+.36+1.15*smooth(LS-.6,LS+.5,s)*(1-smooth(LS+4.2,LS+5.8,s)),s=>riverSurf(clamp(s,LS+.01,ES-.01)),WATERMAT));
   scene.add(ribbon(RIVER,ES,SW+.5,1,s=>riverW(Math.min(s,SW))+.36,s=>riverSurf(clamp(s,ES+.01,SW-.01)),WATERMAT));
   {const wm=new THREE.MeshPhongMaterial({color:'#5E9DB0',specular:'#5C6F73',shininess:140,transparent:true,opacity:.92});wm.userData.grain='water';scene.add(ribbon(RIVER,SW+.05,RIVER.len,1,s=>riverW(s)+.4,s=>riverSurf(s),wm));}
+  buildLJFalls();
   /* 十分瀑布: a broad curtain fall (about 20 m high, 40 m wide) pouring over stepped, upstream-dipping rock strata into a foaming plunge pool */
   const p=RIVER.at(SW);const hw=riverW(SW)+.2;const top=riverSurf(SW-1),bot=riverSurf(SW+1);const H=top-bot;
   const T=(u,d,y)=>new THREE.Vector3(p.x+p.nx*u+p.tx*d,y,p.z+p.nz*u+p.tz*d);
@@ -2365,6 +2534,79 @@ function buildWater(){
   const fx=Math.sin(yaw),fz=Math.cos(yaw);
   bx(STATIC,3,.5,.08,'#6E5340',vp.x+fx*.96,y+.32,vp.z+fz*.96,yaw);
   DECKS.push({x:vp.x,z:vp.z,tx:Math.cos(yaw),tz:-Math.sin(yaw),half:1.5,hw:1,y:y+.09});
+}
+
+/* 嶺腳瀑布: a curtain fall about ten metres high over a horseshoe of grey, thin-bedded sandstone. The soft beds at its foot have
+   worn back into a long dark grotto (the 石窟 of its old name), so the water drops past a cave mouth into a broad jade pool. */
+function heightAt0(x,z){if(!HGT0)return heightAt(x,z);const a=HGT;HGT=HGT0;const h=heightAt(x,z);HGT=a;return h;}
+function ljTop(s,ch){if(ch)return riverSurf(LS-.3)-.035;const c=LJ.cliff.at(s),sg=LJ.sg;
+  let h=heightAt0(c.x,c.z);for(const d of [.3,.6,.95])h=Math.min(h,heightAt0(c.x-c.nx*sg*d,c.z-c.nz*sg*d));return Math.max(h,LJ.floor+.55)-.03;}
+function buildLJFalls(){
+  if(!LJ.ok)return;
+  const PR=mulberry32(7721);const pr=(a,b)=>a+(b-a)*PR();
+  const cp=LJ.cliff,sg=LJ.sg;
+  const C=s=>{const q=cp.at(s);return {x:q.x,z:q.z,nx:q.nx*sg,nz:q.nz*sg};};
+  const T=(s,d,y)=>{const c=C(s);return new THREE.Vector3(c.x+c.nx*d,y,c.z+c.nz*d);};
+  const lipY=riverSurf(LS-.3),poolY=riverSurf(LS+1),floor=LJ.floor,wr=riverW(LS);
+  let sA=1e9,sB=-1e9;for(let s=LJ.c0;s<=LJ.c1;s+=.02){const q=cp.at(s);if(RIVER.closest(q.x,q.z).d<wr+.1){sA=Math.min(sA,s);sB=Math.max(sB,s);}}
+  if(sA>sB){sA=LJ.cs-.6;sB=LJ.cs+.6;}LJ.sA=sA;LJ.sB=sB;
+  const inCh=s=>s>=sA-.03&&s<=sB+.03;
+  const BACK=-1.0,CAP=.46,step=.24;
+  // bedding planes run level right round the horseshoe, each bed its own grey; the harder ones stand out a little
+  const BEDS=[];{let y=floor+.42,i=0;const cols=['#8E877B','#7C766B','#9B9486','#857E72','#6F6A61','#A19A8C','#8A8478'];while(y<1.3){const hk=pr(.1,.19);BEDS.push({y0:y,y1:y+hk,c:cols[i%cols.length],out:pr(-.03,.06)});y+=hk;i++;}}
+  for(let s=LJ.c0;s<LJ.c1-.03;s+=step){
+    const s1=Math.min(s+step,LJ.c1),sm=(s+s1)/2,w=s1-s+.05;const c=C(sm);const ch=inCh(sm);const yaw=Math.atan2(c.nx,c.nz);const top=ljTop(sm,ch);
+    const slab=(ya,yb,f,col)=>{if(yb-ya<.012)return;const d=f-BACK;const m=mesh(STATIC,BOX,col,c.x+c.nx*(BACK+d/2),(ya+yb)/2,c.z+c.nz*(BACK+d/2));m.scale.set(w,yb-ya,d);m.rotation.y=yaw;};
+    // the grotto: the soft, dark lower beds worn back under the brink
+    const g0=floor+.42;slab(floor-.4,Math.min(g0,top),.08+pr(-.04,.04),PR()<.5?'#36322C':'#2C2924');
+    for(const b of BEDS){if(b.y0>=top)break;const last=b.y1>=top-.05;const yb=last?top:b.y1;
+      slab(b.y0,yb,last?CAP+pr(-.03,.03):(ch?.32:.38+b.out)+pr(-.04,.04),b.c);if(last)break;}
+    // ferns and shrubs along the dry brink, a few creepers trailing down its face
+    if(!ch&&PR()<.55){const d=-pr(.25,1.2);const r=pr(.14,.26);const lump=mesh(STATIC,ico(1,0),PR()<.5?'#55794A':'#62854F',c.x+c.nx*d,top+.05,c.z+c.nz*d);lump.scale.set(r*1.2,r*.8,r);lump.rotation.y=pr(0,6);}
+    if(!ch&&PR()<.32){const L=pr(.22,.5);const v=mesh(STATIC,BOX,'#4E7140',c.x+c.nx*(CAP+.02),top-L/2,c.z+c.nz*(CAP+.02));v.scale.set(.05,L,.03);v.rotation.y=yaw;}
+  }
+  // the water: a glassy tongue over the brink, a two-layer curtain falling clear of the grotto, foam where it lands
+  const W=Math.max(.3,sB-sA+.08),s0=sA-.04,s1=sB+.04,Hf=lipY-poolY;
+  const lipT=fallTex(.3,70,0);lipT.repeat.set(2.5,1);const vT=fallTex(.32,140,12);vT.repeat.set(3,1);const bT=fallTex(.18,90,22);bT.repeat.set(2,1);
+  const sT=fallTex(.5,90,4);sT.repeat.set(1,1.2);const fT=foamTex(90,10);fT.repeat.set(3,2);const fT2=foamTex(50,14);fT2.repeat.set(2,1.4);
+  addW(geoGrid(24,5,(k,r)=>{const s=lerp(s0,s1,k);const d=lerp(-.95,CAP+.02,r);return {P:T(s,d,lipY+.006-.025*r*r),uv:[k*1.2*W,d],c:[.84+.16*r,.93,.96,.1+.7*r*r]};}),waterMat(lipT,1));
+  const NC=40;const wob=[],thin=[];{let a=0,b=0;for(let i=0;i<=NC;i++){a=a*.7+pr(-1,1)*.3;b=b*.75+pr(-1,1)*.25;wob.push(a);thin.push(clamp(.5+b*2.2,0,1));}}
+  const curtain=(tex,order,dOff,amul,spread)=>addW(geoGrid(NC,14,(k,r)=>{const s=lerp(s0,s1,k);const i=Math.round(k*NC);const e=Math.abs(k*2-1);
+      const d=CAP+.03+dOff+(.16+.26*spread)*Math.sqrt(r)+wob[i]*.05*r;const y=lipY+.002-r*(Hf+.02);
+      const a=amul*(1-.5*thin[i]*smooth(.15,.65,r))*smooth(1,.84,e)*(1-.4*smooth(.86,1,r));
+      return {P:T(s,d,y),uv:[k*1.4*W,1-r],c:[.93+.07*r,.97,1,a]};}),waterMat(tex,order));
+  curtain(bT,2,-.05,.45,.3);curtain(vT,3,0,.92,1);
+  const foam=(tex,order,len,amul)=>addW(geoGrid(30,8,(k,r)=>{const s=lerp(s0-.1,s1+.1,k);const e=Math.abs(k*2-1);const d=CAP+.25+r*len;
+      const a=amul*smooth(1,.8,e)*(r<.12?smooth(0,.12,r):1-smooth(.12,1,r)**.8);return {P:T(s,d,poolY+.028),uv:[k*3,d*.55],c:[1,1,1,a]};}),waterMat(tex,order));
+  foam(fT,4,2.6,.95);foam(fT2,5,1.6,.75);
+  // the thin second fall at the west end of the horseshoe, a trickle over the rim and a wet splash where it lands
+  {const sw=LJ.c0+.55;if(!inCh(sw)&&sw<sA-.5){const topW=ljTop(sw,false);const tw=.08;const B=T(sw,CAP+.2,0);const yb=heightAt(B.x,B.z)+.02;
+    addW(geoGrid(4,10,(k,r)=>{const s=sw+(k*2-1)*tw;const d=CAP+.03+.1*Math.sqrt(r);const y=topW+.004-r*(topW-yb);return {P:T(s,d,y),uv:[k*.6,1-r],c:[1,1,1,.85*(1-Math.abs(k*2-1)**2)*(1-.4*smooth(.85,1,r))]};}),waterMat(sT,3));
+    addW(geoGrid(3,4,(k,r)=>{const s=sw+(k*2-1)*tw*.8;const d=lerp(-.9,CAP+.03,r);return {P:T(s,d,topW+.008),uv:[k,d],c:[.9,.95,1,.2+.55*r]};}),waterMat(lipT,1));
+    const fm=new THREE.Mesh(new THREE.CircleGeometry(.3,16),new THREE.MeshBasicMaterial({map:fT2,transparent:true,opacity:.7,depthWrite:false,fog:true}));fm.rotation.x=-Math.PI/2;
+    const F=T(sw,CAP+.38,0);fm.position.set(F.x,heightAt(F.x,F.z)+.03,F.z);fm.renderOrder=4;scene.add(fm);}}
+  // the pool's jade green
+  {const g=new THREE.CircleGeometry(1,48);g.rotateX(-Math.PI/2);const m=new THREE.MeshLambertMaterial({color:'#2E8C78',transparent:true,opacity:.42,depthWrite:false});
+    const o=new THREE.Mesh(g,m);o.scale.set(LJ.pa+.45,1,LJ.pb+.35);o.position.set(LJ.px,poolY+.012,LJ.pz);o.rotation.y=Math.atan2(LJ.ptx,LJ.ptz);o.renderOrder=1;scene.add(o);}
+  ANIM.push(dt=>{lipT.offset.y-=dt*.8;vT.offset.y+=dt*1.7;bT.offset.y+=dt*1.15;sT.offset.y+=dt*2.1;fT.offset.y-=dt*.25;fT.offset.x+=dt*.03;fT2.offset.y-=dt*.38;});
+  {const NS=60,pa=new Float32Array(NS*3),V=[];const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pa,3));
+    const pt=new THREE.Points(g,new THREE.PointsMaterial({map:GLOWTEX,color:'#F6FBFB',size:.24,transparent:true,opacity:.85,depthWrite:false}));pt.frustumCulled=false;pt.renderOrder=6;scene.add(pt);CURTAINMATS.push(pt.material);
+    const sp=i=>{const s=lerp(s0,s1,GR());const c=C(s);const P=T(s,CAP+RR(.3,.7),poolY+.04);V[i]={x:P.x,y:P.y,z:P.z,vy:RR(.9,2.1),vo:RR(.3,1.1),nx:c.nx,nz:c.nz};};for(let i=0;i<NS;i++){sp(i);V[i].y-=GR();}
+    const mists=[];for(let i=0;i<8;i++){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOWTEX,color:'#FFFFFF',transparent:true,opacity:.2,depthWrite:false}));m.userData={ph:GR(),s:lerp(s0,s1,GR())};m.renderOrder=7;scene.add(m);mists.push(m);}
+    ANIM.push((dt,t)=>{const d=Math.min(dt,.05);for(let i=0;i<NS;i++){const v=V[i];v.vy-=6.5*d;v.x+=v.nx*v.vo*d;v.z+=v.nz*v.vo*d;v.y+=v.vy*d;if(v.y<poolY)sp(i);pa[i*3]=v.x;pa[i*3+1]=v.y;pa[i*3+2]=v.z;}g.attributes.position.needsUpdate=true;
+      for(const m of mists){const u=(t*.16+m.userData.ph)%1;m.position.copy(T(m.userData.s,CAP+.6+u*1.6,poolY+.2+u*1.6));const s3=1.1+u*2.6;m.scale.set(s3,s3*.8,1);m.material.opacity=.17*(1-u)*Math.min(1,u*5)*TIMEV.mist;}});}
+  // flat sandstone ledges round the pool, and a few blocks fallen into it
+  const front=(x,z)=>{const cc=cp.closest(x,z);const q=cp.at(cc.s);return ((x-q.x)*q.nx+(z-q.z)*q.nz)*sg;};
+  const onRing=(e,a)=>{const lat=Math.cos(a)*LJ.pa*e,al=Math.sin(a)*LJ.pb*e;return {x:LJ.px-LJ.ptz*lat+LJ.ptx*al,z:LJ.pz+LJ.ptx*lat+LJ.ptz*al};};
+  for(let i=0,n=0;i<80&&n<14;i++){const q=onRing(pr(1.06,1.75),pr(0,6.283));const h=heightAt(q.x,q.z);if(h<floor-.2||h>floor+.3||front(q.x,q.z)<CAP+.25)continue;
+    const r=pr(.22,.48);const sl=mesh(STATIC,ico(1,1),['#9A9387','#8C8579','#A69F92'][n%3],q.x,h+.015,q.z);sl.scale.set(r*pr(1.1,1.6),pr(.06,.1),r);sl.rotation.y=pr(0,6);n++;}
+  for(let i=0,n=0;i<50&&n<6;i++){const q=onRing(pr(.8,1.0),pr(0,6.283));if(front(q.x,q.z)<CAP+.45)continue;
+    const r=pr(.16,.3);const b=mesh(STATIC,ico(1,1),'#6F6A5F',q.x,poolY-.02,q.z);b.scale.set(r*1.3,r*.7,r);b.rotation.y=pr(0,6);n++;}
+  // where to stand: on the bank on the village side, looking up at the fall
+  {const lx=-LJ.ptz,lz=LJ.ptx;const side=RAIL.closest(LJ.px+lx*4,LJ.pz+lz*4).d>RAIL.closest(LJ.px-lx*4,LJ.pz-lz*4).d?1:-1;let v=null;
+    for(let a=2.8;a<6&&!v;a+=.4)for(let r=1.6;r<4.2;r+=.3){const x=LJ.px+lx*side*r+LJ.ptx*a,z=LJ.pz+lz*side*r+LJ.ptz*a;if(heightAt(x,z)>-.25&&!blocked(x,z,.5)&&!lmKeep(x,z,-1)){v={x,z};break;}}
+    LJ.view=v||{x:LJ.px+lx*side*(LJ.pa+3),z:LJ.pz+lz*side*(LJ.pa+3)};}
+  LJ.mid=T((s0+s1)/2,CAP+.3,lipY);
 }
 
 /* rail, sleepers, ballast, bridges */
@@ -3074,6 +3316,61 @@ function templeBlock(g,W,D){W=Math.max(W,1.15);D=Math.max(D,.95);
   mesh(g,cyl(.15,.12,.3,8),'#6B5A3C',0,.35,D/2+.75);mesh(g,cyl(.18,.18,.05,8),'#6B5A3C',0,.52,D/2+.75);
   for(const e of [-1,1]){const L=mesh(g,ico(.13,1),lmat('#E0473B'),e*W*.42,1.05,D/2+.2);L.scale.set(1,1.25,1);}
 }
+/* 觀音巖: a small two-storey temple of white-tiled concrete built against the rock above Pingxi Old Street. Red round-headed windows,
+   a red door frame under a gold-lettered plaque, stone lions on the terrace that looks out over the street; the stone Guanyin upstairs is set
+   into the crag itself, and beside it a red iron door leads into 八仙洞. The front looks north-northeast; the crag and the knoll rise behind. */
+function guanyinYan(g,yawG,o){
+  const Y=GUANYIN.yaw;const s=new THREE.Group();s.rotation.y=Y-yawG;g.add(s);
+  const Wd=(lx,lz)=>({x:o.x+lx*Math.cos(Y)+lz*Math.sin(Y),z:o.z-lx*Math.sin(Y)+lz*Math.cos(Y)});
+  const W=.84,D=1.0,F=.64,ox=.24,oz=-.04,fz=oz+D/2;
+  const WHITE='#F0EDE6',RED='#B3271D',STONE='#ABA597',PAVE='#CEC7B9';
+  const crag=new THREE.MeshLambertMaterial({color:'#8B8579',flatShading:true});const cragG=softNormals(craggy(new THREE.IcosahedronGeometry(1,1),.16,11),.45);
+  for(const [x,y,z,sx,sy,sz,c] of [[ox+W/2+.3,.48,-.1,.46,.86,.7,'#8D877A'],[ox+W/2+.14,1.08,-.4,.4,.6,.48,'#7E786C'],[ox+.14,1.22,oz-D/2-.1,.56,.48,.3,'#878175'],[ox+W/2+.5,.22,.32,.3,.38,.32,'#958F82']]){
+    const r=new THREE.Mesh(cragG,M(c));r.position.set(x,y,z);r.scale.set(sx,sy,sz);r.rotation.y=x*3.1;r.castShadow=r.receiveShadow=true;s.add(r);}
+  // plinth and the lookout terrace in front, with a low railing along its edge
+  bx(s,W+.34,.6,D+.2,STONE,ox,-.25,oz);
+  bx(s,W+.5,.42,.62,STONE,ox,-.17,fz+.31);bx(s,W+.46,.03,.58,PAVE,ox,.055,fz+.31);
+  for(let i=0;i<=6;i++)bx(s,.035,.22,.035,'#D9D3C6',ox-(W+.4)/2+i*(W+.4)/6,.17,fz+.58);
+  bx(s,W+.44,.03,.05,'#D9D3C6',ox,.285,fz+.58);
+  // two storeys of white tile under a flat roof with a red-coped parapet
+  bx(s,W,2*F,D,WHITE,ox,F+.05,oz);
+  bx(s,W+.05,.06,D+.05,'#DCD6CA',ox,F+.07,oz);
+  bx(s,W+.12,.08,D+.12,'#D5CFC3',ox,2*F+.09,oz);
+  bx(s,W+.12,.16,.06,WHITE,ox,2*F+.21,fz+.03);bx(s,W+.14,.04,.08,RED,ox,2*F+.3,fz+.03);
+  for(const e of [-1,1])bx(s,.06,.16,D+.06,WHITE,ox+e*(W/2+.03),2*F+.21,oz);
+  const archG=(w,h)=>{const r=w/2;const sh=new THREE.Shape();sh.moveTo(-r,-h/2);sh.lineTo(r,-h/2);sh.lineTo(r,h/2-r);sh.absarc(0,h/2-r,r,0,Math.PI,false);sh.lineTo(-r,-h/2);return new THREE.ShapeGeometry(sh,8);};
+  const arch=(x,y,z,w,h,glass,ry=0)=>{const a=mesh(s,archG(w,h),RED,x,y,z);a.rotation.y=ry;const b=mesh(s,archG(w-.04,h-.04),glass||'#2F3B44',x+Math.sin(ry)*.003,y,z+Math.cos(ry)*.003);b.rotation.y=ry;};
+  const f=fz+.004;
+  // ground floor: the door in its red frame, the plaque, couplets, a short tiled eave and a pair of lanterns
+  bx(s,.26,.44,.02,'#3B201A',ox,.27,f);
+  for(const e of [-1,1])bx(s,.045,.48,.03,RED,ox+e*.15,.29,f+.006);bx(s,.35,.05,.03,RED,ox,.53,f+.006);
+  bx(s,.4,.135,.02,'#7A1C15',ox,.62,f+.008);
+  {const tex=canvasTex(256,80,(c,Wc,Hc)=>{c.fillStyle='#B3241B';c.fillRect(0,0,Wc,Hc);c.strokeStyle='#E2B33C';c.lineWidth=5;c.strokeRect(5,5,Wc-10,Hc-10);c.fillStyle='#F1C44E';c.font='900 52px "Noto Sans TC",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('觀音巖',Wc/2,Hc/2+3);});
+    tex.wrapS=tex.wrapT=THREE.ClampToEdgeWrapping;const pl=new THREE.Mesh(new THREE.PlaneGeometry(.36,.112),new THREE.MeshLambertMaterial({map:tex}));pl.position.set(ox,.62,f+.02);s.add(pl);}
+  for(const e of [-1,1]){bx(s,.07,.4,.015,'#B8281E',ox+e*.245,.3,f+.004);for(let k=0;k<4;k++)bx(s,.034,.034,.006,'#E2B24A',ox+e*.245,.43-k*.085,f+.013);}
+  {const ev=bx(s,W*.6,.03,.2,'#B8492F',ox,.75,f+.08);ev.rotation.x=.38;}
+  for(const e of [-1,1]){const L=mesh(s,ico(.045,1),lmat('#E0473B'),ox+e*.27,.68,f+.16);L.scale.set(1,1.25,1);bx(s,.008,.05,.008,'#3A2A22',ox+e*.27,.75,f+.16);}
+  for(const e of [-1,1])arch(ox+e*.355,.33,f,.1,.26);
+  // upstairs: three round-headed windows, the middle one glowing where the stone Guanyin sits in the rock
+  arch(ox,F+.38,f,.2,.36,lmat('#F0C06A'));for(const e of [-1,1])arch(ox+e*.27,F+.36,f,.13,.3);
+  // inside the lit window: the stone Guanyin in its rock niche, white robe and a small halo
+  {const ny=F+.33;mesh(s,ico(.075,1),'#8E887C',ox,ny+.03,f+.004).scale.set(1,1.5,.25);const rb=mesh(s,cone(.045,.17,10),'#EEEAE0',ox,ny-.01,f+.02);rb.scale.set(1,1,.5);
+    mesh(s,ico(.027,1),'#EEEAE0',ox,ny+.095,f+.02);const ha=mesh(s,new THREE.TorusGeometry(.04,.006,5,16),lmat('#FFD27A'),ox,ny+.1,f+.015);}
+  for(const fl of [0,1])arch(ox-W/2-.004,(fl?F+.36:.33),oz+.1,.13,.28,null,-Math.PI/2);
+  // incense burner, and a stone lion either side of the steps
+  mesh(s,cyl(.065,.05,.12,10),'#6B5A3C',ox,.12,fz+.42);mesh(s,cyl(.08,.08,.025,10),'#6B5A3C',ox,.19,fz+.42);
+  for(const e of [-1,1]){const lx=ox+e*(W/2+.1),lz=fz+.47;bx(s,.13,.12,.13,'#9E988C',lx,.12,lz);bx(s,.09,.11,.13,'#B7B2A8',lx,.235,lz-.01);mesh(s,ico(.058,1),'#B7B2A8',lx,.32,lz+.035);}
+  // 八仙洞: a red iron door under an orange-red arch, set into a knob of rock beside the temple
+  {const gx=ox-W/2-.17,gz=fz+.04;const rk=new THREE.Mesh(cragG,M('#8A8477'));rk.position.set(gx-.02,.26,gz-.17);rk.scale.set(.2,.36,.2);rk.castShadow=rk.receiveShadow=true;s.add(rk);
+    for(const e of [-1,1])bx(s,.04,.3,.04,'#D9542E',gx+e*.1,.2,gz);
+    const ar=mesh(s,new THREE.TorusGeometry(.1,.02,6,14,Math.PI),'#D9542E',gx,.35,gz);
+    bx(s,.16,.27,.02,'#8E2A1E',gx,.185,gz-.012);const top=mesh(s,new THREE.CircleGeometry(.08,12,0,Math.PI),'#8E2A1E',gx,.32,gz-.011);
+    LMK.push({...Wd(gx,gz-.1),r:.3});}
+  LMK.push({...Wd(ox,oz),r:.78},{...Wd(ox+W/2+.32,-.1),r:.6},{...Wd(ox,fz+.32),r:.55});
+  GUANYIN.coll=[{...Wd(ox+W/2+.32,-.1),r:.5},{...Wd(ox+.05,oz-.1),r:.55}];
+  // visitors stand on the terrace and look up at the front
+  {const pg=POIS.find(p=>p.key==='px_guanyin');if(pg){const f=Wd(ox,fz+.6),c=Wd(ox,oz);pg.x=f.x;pg.z=f.z;pg.lookAt=new THREE.Vector3(c.x,o.y0+.8,c.z);pg.labelPos=new THREE.Vector3(c.x,o.y0+2.55,c.z);}}
+}
 function industrialBlock(g,W,D){
   wallF(g,W,1.6,D,'#A9A396',1.2);
   const n=Math.max(2,Math.round(W/.9));for(let i=0;i<n;i++){const x=(i-(n-1)/2)*(W/n);const r=mesh(g,PRISM,'#6E7378',x,1.6,0);r.scale.set(W/n+.02,.5,D+.1);bx(g,W/n*.6,.24,.05,WINMAT,x,1.15,D/2+.01);}
@@ -3155,7 +3452,7 @@ function buildOSMBuildings(){
       const sd=frontSign(o);const yaw=-o.a+(sd<0?Math.PI:0);const g=new THREE.Group();
       const street=roadD(o.x,o.z)<o.D/2+.7;const row=b.n>1||o.W>o.D*2.1;
       if(b.k==='s')schoolBlock(g,o.W,o.D,b.lv||3);
-      else if(b.k==='t')templeBlock(g,o.W,o.D);
+      else if(b.k==='t'){const gq=geo(...GUANYIN.geo);if(Math.hypot(b.x-gq.x,b.z-gq.z)<.8)guanyinYan(g,yaw,o);else templeBlock(g,o.W,o.D);}
       else if(b.k==='i')industrialBlock(g,o.W,o.D);
       else if(b.k==='p')civicBlock(g,o.W,o.D,b.lv||(o.W>1.6?3:2));
       else if(b.name==='真樸齋'){const h=bhouse({w:o.W,d:o.D,fl:1,wall:'#B5583F',roof:'#7A4A3A',roofH:.5});g.add(h.g);}
@@ -3510,6 +3807,15 @@ function buildPOIs(){
     if(['suspension','eyeglass','aframe'].includes(p.model)){buildRiverLandmark(p);continue;}
     if(p.model==='smallfall'){buildSmallFall(p);continue;}
     if(p.model==='waterfall'){buildWaterfallPOI(p);continue;}
+    if(p.model==='ljfalls'){if(!LJ.ok)continue;p.x=LJ.view.x;p.z=LJ.view.z;p.labelPos=new THREE.Vector3(LJ.mid.x,LJ.mid.y+2.4,LJ.mid.z);p.lookAt=new THREE.Vector3(LJ.px,riverSurf(LS+1)+.6,LJ.pz);
+      // the notice at the top of the way down: no swimming or playing in the pool (since 2020)
+      {const dx=LJ.px-p.x,dz=LJ.pz-p.z,L=Math.hypot(dx,dz)||1;const x=p.x+dx/L*.9+dz/L*.55,z=p.z+dz/L*.9-dx/L*.55;const g=new THREE.Group();
+        bx(g,.06,.62,.06,'#6B5A48',0,.31,0);bx(g,.54,.34,.03,'#E9E6DD',0,.62,0);
+        const tex=canvasTex(160,96,(c,W,H)=>{c.fillStyle='#FBFAF5';c.fillRect(0,0,W,H);c.strokeStyle='#C8231E';c.lineWidth=8;c.strokeRect(4,4,W-8,H-8);c.textAlign='center';c.textBaseline='middle';
+          c.fillStyle='#C8231E';c.font='900 34px "Noto Sans TC",sans-serif';c.fillText('禁止戲水',W/2,H*.42);c.fillStyle='#333';c.font='700 18px "Noto Sans TC",sans-serif';c.fillText('水深危險',W/2,H*.76);});
+        tex.wrapS=tex.wrapT=THREE.ClampToEdgeWrapping;const bd=new THREE.Mesh(new THREE.PlaneGeometry(.5,.3),new THREE.MeshLambertMaterial({map:tex}));bd.position.set(0,.62,.017);g.add(bd);
+        g.position.set(x,heightAt(x,z),z);g.rotation.y=Math.atan2(-dx,-dz);STATIC.add(g);}
+      continue;}
     const obj=MODELS[p.model](p);if(!obj)continue;
     let yaw;
     if(p.at.street){const q=STREET.path.at(p.ss);yaw=Math.atan2(q.x-p.x,q.z-p.z);}
@@ -3588,6 +3894,7 @@ function buildTrees(){
   {const steep=(x,z)=>{let lo=1e9,hi=-1e9;for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1],[0,0]]){const y=heightAt(x+a,z+b);lo=Math.min(lo,y);hi=Math.max(hi,y);}return (hi-lo)/2;};
     let cut=0;for(const L of [broad,con,trunks,flecks,ferns]){const k=L.filter(q=>{if(steep(q.x,q.z)>=1.4)return false;const d=q.y-heightAt(q.x,q.z),sc=Math.max(q.sx,q.sy,q.sz);return d<3.2*sc+1.2&&d>-1.2*sc-.6;});   // and none hanging in the air off a ledge or buried in it
    cut+=L.length-k.length;L.length=0;L.push(...k);}TREECUT=cut;}
+  for(const L of [broad,con,trunks,flecks,ferns,shrubs])ljFix(L);
   const o=new THREE.Object3D(),col=new THREE.Color();
   const inst=(list,geom,mat,shadow)=>{const by=new Map();for(const q of list){const k=chunk(q.x,q.z);if(!by.has(k))by.set(k,[]);by.get(k).push(q);}
     for(const arr of by.values()){const im=new THREE.InstancedMesh(geom,mat,arr.length);
@@ -3649,6 +3956,7 @@ function buildTrees(){
       bam.push({x,y:y+h/2,z,sx:1,sy:h,sz:1,rx:lx,rz:lz});bamTop.push({x:x-Math.sin(lz)*h*.5+Math.sin(lx)*0,y:y+h*.92,z:z+Math.sin(lx)*h*.5,sx:R(.5,.8),sy:R(1,1.5),sz:R(.5,.8),ry:rnd()*6,c:pick(['#9DB866','#A9BF6E','#8EAD5C','#B2C377'])});}};
   for(const zid of ['jingtong','pingxi','wanggu','lingjiao']){const z=ZONES[zid];for(let k=0;k<7;k++){const a=R(0,6.28),r=z.townR+R(2,7);const cx=z.x+Math.cos(a)*r,cz=z.z+Math.sin(a)*r;if(heightAt(cx,cz)>4||termAt(TERINFO.rd,cx,cz)<2||termAt(TERINFO.ld,cx,cz)<3||nearC(cx,cz,1.2))continue;clump(cx,cz);}}
   for(let i=0;i<20000&&bamTop.length<520;i++){const x=R(TER.x0+3,TER.x1-3),z=R(TER.z0+3,TER.z1-3);if(!clear(x,z))continue;const rd=termAt(TERINFO.rd,x,z),h=heightAt(x,z);if(rd>14||h>7||h<.3||nearC(x,z,1.3)||rnd()>.3)continue;clump(x,z);}
+  {const keep=bam.map(q=>!lmKeep(q.x,q.z,.3));const b2=bam.filter((_,i)=>keep[i]),t2=bamTop.filter((_,i)=>keep[i]);bam.length=0;bam.push(...b2);bamTop.length=0;bamTop.push(...t2);ljFix(bam,-9);ljFix(bamTop,-9);}
   inst(bam,cyl(.06,.08,1,5),M('#8DAA5C'),true);
   inst(bamTop,softNormals(new THREE.ConeGeometry(.55,1.1,6),.5),leafMat([-.55,.5]),true);
 }
@@ -3702,7 +4010,7 @@ function buildGround(){
   const okGround=(x,z,mmax)=>{const m=termAt(TERINFO.m,x,z),rd=termAt(TERINFO.rd,x,z),dt=termAt(TERINFO.dt,x,z),ld=termAt(TERINFO.ld,x,z),dT=termAt(TERINFO.dTown,x,z);const h=heightAt(x,z);
     return m<mmax&&rd>1.3&&dt>1.3&&ld>2.3&&dT>-2.5&&h>-.2&&h<7&&!blocked(x,z,.3)&&!nearRoad(x,z,1.6);};
   const grass=scatter(2400,14000,(x,z)=>okGround(x,z,.32)?{x,y:heightAt(x,z)+.18,z,s:R(.7,1.4),ry:R(0,6)}:null);
-  const inB=q=>!obbFree({x:q.x,z:q.z,a:0,W:.2,D:.2});const keepOut=L=>{const k=L.filter(q=>!inB(q));L.length=0;L.push(...k);};keepOut(grass);   // nothing sprouting inside a house
+  const inB=q=>!obbFree({x:q.x,z:q.z,a:0,W:.2,D:.2});const keepOut=L=>{const k=L.filter(q=>!inB(q));L.length=0;L.push(...k);ljFix(L);};keepOut(grass);   // nothing sprouting inside a house
   // a tuft is five thin blades leaning out from one root (each blade two-faced, lit as if from above), darker at the base
   const tuftG=(()=>{const pos=[],nor=[];for(let k=0;k<5;k++){const a=k/5*Math.PI*2+.4,lean=.35+.25*(k%2),h=.42*(.8+.3*((k*7)%3)/2);const cx=Math.cos(a),cz=Math.sin(a),px=-cz,pz=cx,w=.035;
       const tip=[cx*lean*h,h-.21,cz*lean*h],b1=[px*w,-.21,pz*w],b2=[-px*w,-.21,-pz*w];
@@ -3713,7 +4021,7 @@ function buildGround(){
   keepOut(flowers);
   {const fm=new THREE.MeshLambertMaterial({flatShading:true,emissive:'#222018',emissiveIntensity:.25});fm.userData.fade=[46,80];inst(ico(.09,0),fm,flowers,['#F4F1E6']);}
   const reeds=scatter(520,16000,(x,z)=>{const rd=termAt(TERINFO.rd,x,z);const h=heightAt(x,z);if(rd<-.4||rd>1.5||h<-.7||h>.6||termAt(TERINFO.ld,x,z)<2.4||blocked(x,z,.3))return null;const s=R(.6,1.3);return {x,y:h+s*.5,z,sx:1,sy:s,sz:1,rx:R(-.15,.15),rz:R(-.15,.15)};});
-  {const k=reeds.filter(q=>roadD(q.x,q.z)>.15&&trailD(q.x,q.z)>TRAIL_HW+.1);reeds.length=0;reeds.push(...k);}
+  {const k=reeds.filter(q=>roadD(q.x,q.z)>.15&&trailD(q.x,q.z)>TRAIL_HW+.1);reeds.length=0;reeds.push(...k);ljFix(reeds);}
   // a reed clump: long thin leaves arching out of one root round a flowering stalk with its plume, not a bare stick (two-faced, darker at the root, stirring in the wind)
   const reedG=(()=>{const pos=[],nor=[];const tri=(A,B,C,n)=>{for(const t of [[A,B,C],[B,A,C]])for(const v of t){pos.push(...v);nor.push(...n);}};
     for(let k=0;k<7;k++){const a=k/7*Math.PI*2+.3,lean=.1+.07*(k%3),h=.7+.3*((k*5)%4)/3,w=.028;const cx=Math.cos(a),cz=Math.sin(a),px=-cz,pz=cx;
@@ -3725,12 +4033,65 @@ function buildGround(){
   {const rm=new THREE.MeshLambertMaterial();rm.userData.sway=true;rm.userData.lf=[-.5,.45];inst(reedG,rm,reeds,['#A4AE6C','#B8B07A','#8F9E5E']);}
   const rocks=scatter(240,14000,(x,z)=>{const rd=termAt(TERINFO.rd,x,z);const h=heightAt(x,z);if(rd>-.5||h<-1.1||h>-.4)return null;return {x,y:h+.12,z,sx:R(.6,1.5),sy:R(.4,.8),sz:R(.6,1.4),ry:R(0,6)};});
   // river stones: worn rounder than a cut gem, a few soft edges left
-  inst(softNormals(craggy(new THREE.IcosahedronGeometry(.32,1),.07,5),.55),new THREE.MeshLambertMaterial(),rocks,['#9C978A','#8C877B','#A8A396','#7F7A6F']);
+  ljFix(rocks,0);inst(softNormals(craggy(new THREE.IcosahedronGeometry(.32,1),.07,5),.55),new THREE.MeshLambertMaterial(),rocks,['#9C978A','#8C877B','#A8A396','#7F7A6F']);
   const boulders=scatter(150,14000,(x,z)=>{const rd=termAt(TERINFO.rd,x,z);const h=heightAt(x,z);if(rd<.2||rd>3||h>1||termAt(TERINFO.ld,x,z)<3||blocked(x,z,.8)||nearRoad(x,z,2))return null;return {x,y:h+.15,z,s:R(.7,1.5),ry:R(0,6)};});
   // fewer, smaller boulders, and none at the edge of the towns (filtered after the dice, so nothing else moves)
-  const bl=boulders.filter((q,i)=>termAt(TERINFO.dTown,q.x,q.z)>3&&i%3!==2);for(const q of bl)q.s*=.8;
+  const bl=boulders.filter((q,i)=>termAt(TERINFO.dTown,q.x,q.z)>3&&i%3!==2);for(const q of bl)q.s*=.8;ljFix(bl);
   inst(softNormals(craggy(new THREE.IcosahedronGeometry(.55,1),.12,9),.4),new THREE.MeshLambertMaterial(),bl,['#9F9A8D','#8F8A7E','#AAA598'],true);
 }
+/* 警報鐘亭 (now the 平安鐘): a square open pavilion on top of the knoll behind 觀音巖, reached up a short bamboo-lined path. Four pillars clad in
+   little white and pale-blue tiles hold a flat, weathered concrete roof; a dark bronze bell hangs in the middle with a rope to ring it,
+   and an old loudspeaker horn is still fixed to one pillar. In the war its ringing sent people running into the shelters below. */
+function buildBellHill(){
+  const PR=mulberry32(4417);const pr=(a,b)=>a+(b-a)*PR();
+  const hx=BELL.x,hz=BELL.z,R=BELL.r;
+  let lo=1e9;for(let a=0;a<6.28;a+=.25)lo=Math.min(lo,heightAt(hx+Math.cos(a)*(R+.2),hz+Math.sin(a)*(R+.2)));
+  const base=lo-.12,Hh=BELL.top-base,flat=.56;
+  const prof=rr=>rr<=flat?Hh:Hh*Math.pow(1-smooth(flat,R+.2,rr),1.1);
+  // the path comes up from the shelter caves and the temple
+  let dx=-99.75-hx,dz=65.75-hz;{const L=Math.hypot(dx,dz);dx/=L;dz/=L;}
+  const pts=[];for(let i=0;i<=18;i++){const rr=(R+.2)*(1-i/18);pts.push(new THREE.Vector2(Math.max(rr,.001),prof(rr)));}
+  const lg=new THREE.LatheGeometry(pts,20);const pa=lg.attributes.position;
+  for(let i=0;i<pa.count;i++){const x=pa.getX(i),y=pa.getY(i),z=pa.getZ(i);const rr=Math.hypot(x,z);if(rr<flat+.06||y<.02)continue;if((x*dx+z*dz)/rr>.9)continue;
+    const n=vnoise(x*2.7+hx,z*2.7+hz)-.5,m=vnoise(x*3.1-7+hz,y*3.3+hx)-.5;const k=1+.16*n;pa.setXYZ(i,x*k,y+.12*m*Math.min(1,y/.3),z*k);}
+  lg.computeVertexNormals();mesh(STATIC,lg,'#7B9858',hx,base,hz);
+  const rg=softNormals(craggy(new THREE.IcosahedronGeometry(1,1),.14,3),.5);
+  for(let i=0;i<6;i++){const a=pr(0,6.283);if(Math.cos(a)*dx+Math.sin(a)*dz>.8)continue;const rr=pr(.72,1.3);const sc=pr(.18,.34);
+    const r=new THREE.Mesh(rg,M(PR()<.5?'#8C8678':'#7E786C'));r.position.set(hx+Math.cos(a)*rr,base+prof(rr)-.04,hz+Math.sin(a)*rr);r.scale.set(sc*1.3,sc,sc);r.rotation.y=pr(0,6);r.castShadow=r.receiveShadow=true;STATIC.add(r);}
+  // stone steps up the slope
+  for(let i=0;i<=9;i++){const rr=lerp(R+.1,flat+.16,i/9);const y=base+prof(rr);bx(STATIC,.3,.07,.15,'#A39C8E',hx+dx*rr,y-.01,hz+dz*rr,Math.atan2(dx,dz));}
+  // bamboo all round, leaning out over the slope, the path kept clear
+  const culm=['#86A94F','#7A9D45','#93B35A'];const bamTopG=softNormals(new THREE.ConeGeometry(.55,1.1,6),.5);
+  for(let c=0,n=0;c<30&&n<9;c++){const a=pr(0,6.283);const ca=Math.cos(a),sa=Math.sin(a);if(ca*dx+sa*dz>.72)continue;const rr=pr(.78,1.35);
+    const cx=hx+ca*rr,cz=hz+sa*rr;const y0=base+prof(rr)-.06;const m=4+Math.floor(PR()*4);n++;
+    for(let k=0;k<m;k++){const qx=cx+pr(-.13,.13),qz=cz+pr(-.13,.13);const L=pr(.9,1.7),lean=pr(.08,.22);const tx=ca*lean+pr(-.05,.05),tz=sa*lean+pr(-.05,.05);
+      const cu=mesh(STATIC,cyl(.022,.028,L,5),culm[k%3],qx+tx*L/2,y0+L/2,qz+tz*L/2);cu.rotation.set(tz,0,-tx);
+      const tp=mesh(STATIC,bamTopG,['#9DB866','#A9BF6E','#8EAD5C','#B2C377'][Math.floor(PR()*4)],qx+tx*L*.9,y0+L*.9,qz+tz*L*.9);tp.scale.set(pr(.22,.32),pr(.45,.65),pr(.22,.32));tp.rotation.set(tz,pr(0,6),-tx);}}
+  // the pavilion
+  const py=base+Hh;const P=new THREE.Group();P.position.set(hx,py,hz);P.rotation.y=Math.atan2(dx,dz);STATIC.add(P);
+  bx(P,1.04,.16,1.04,'#9E988B',0,-.1,0);bx(P,1.0,.06,1.0,'#B4AEA1',0,.0,0);
+  const tile=canvasTex(32,64,(c,Wc,Hc)=>{for(let y=0;y<Hc;y+=4)for(let x=0;x<Wc;x+=4){const v=(x*7+y*13)%11;c.fillStyle=v<3?'#BCD4E0':v<5?'#D8E6EC':'#F3F6F5';c.fillRect(x,y,4,4);}
+    c.fillStyle='rgba(120,130,135,.35)';for(let y=0;y<Hc;y+=4)c.fillRect(0,y,Wc,1);for(let x=0;x<Wc;x+=4)c.fillRect(x,0,1,Hc);});
+  const tm=new THREE.MeshLambertMaterial({map:tile});
+  for(const [x,z] of [[-.41,-.41],[.41,-.41],[-.41,.41],[.41,.41]]){const q=new THREE.Mesh(BOX,tm);q.scale.set(.1,.7,.1);q.position.set(x,.38,z);q.castShadow=q.receiveShadow=true;P.add(q);}
+  for(const [x,z,w,d] of [[0,-.41,.72,.06],[-.41,0,.06,.72],[.41,0,.06,.72]]){const q=new THREE.Mesh(BOX,tm);q.scale.set(w,.2,d);q.position.set(x,.13,z);q.castShadow=q.receiveShadow=true;P.add(q);}
+  bx(P,1.2,.05,1.2,'#8C877D',0,.74,0);bx(P,1.16,.08,1.16,'#A29D93',0,.8,0);
+  for(const [x,z] of [[-.3,.2],[.25,-.3],[.1,.35]]){const st=bx(P,.22,.012,.16,'#7F7A70',x,.846,z);st.rotation.y=x*4;}   // weather stains on the slab
+  bx(P,.86,.05,.05,'#6E604D',0,.68,0);
+  const bellM=new THREE.MeshLambertMaterial({color:'#5F5137',side:THREE.DoubleSide,flatShading:true});
+  const bellG=new THREE.LatheGeometry([[.12,0],[.124,.02],[.108,.06],[.094,.13],[.088,.18],[.072,.21],[.03,.226],[.001,.23]].map(([r,y])=>new THREE.Vector2(r,y)),14);
+  const bell=new THREE.Mesh(bellG,bellM);bell.position.set(0,.405,0);bell.castShadow=true;P.add(bell);
+  bx(P,.25,.012,.012,'#7A6A50',0,.47,0);mesh(P,cyl(.012,.012,.04,6),'#4C4232',0,.655,0);
+  mesh(P,cyl(.007,.007,.26,4),'#CDB98E',0,.29,.02);mesh(P,ico(.018,0),'#B9A57A',0,.16,.02);
+  {const h=mesh(P,cone(.06,.15,8),'#A3A6A2',-.48,.6,-.41);h.rotation.z=Math.PI/2;bx(P,.06,.04,.04,'#7C7F7B',-.43,.6,-.41);}
+  {const tex=canvasTex(192,64,(c,Wc,Hc)=>{c.fillStyle='#B3241B';c.fillRect(0,0,Wc,Hc);c.fillStyle='#F1C44E';c.font='900 40px "Noto Sans TC",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('平安鐘',Wc/2,Hc/2+2);});
+    tex.wrapS=tex.wrapT=THREE.ClampToEdgeWrapping;const pl=new THREE.Mesh(new THREE.PlaneGeometry(.3,.1),new THREE.MeshLambertMaterial({map:tex}));pl.position.set(0,.61,.47);P.add(pl);bx(P,.012,.07,.012,'#4C4232',-.1,.68,.47);bx(P,.012,.07,.012,'#4C4232',.1,.68,.47);}
+  addColl(hx,hz,R-.2);
+  const pb=POIS.find(p=>p.key==='px_bell');if(pb){pb.x=hx;pb.z=hz;pb.labelPos=new THREE.Vector3(hx,py+1.55,hz);pb.lookAt=new THREE.Vector3(hx,py+.4,hz);}
+}
+// collisions for the new landmarks, added only after everything else has been placed so no dice change
+function ljLate(){for(const c of GUANYIN.coll||[])addColl(c.x,c.z,c.r);}
+
 const CLOUDS=[],MISTS=[];
 function buildClouds(){
   // soft cumulus: each cloud is a handful of billboards cut from one painted puff, lit from above and a little grey underneath
@@ -3773,7 +4134,7 @@ function walkable(x,z,curY){
   if(onHigh(x,z))return true;   // the spaceport plateau and the mountain road up to it
   const h=heightAt(x,z);return h<=3.2&&h>=-1.3;
 }
-function groundY(x,z,curY){const d=deckAt(x,z,curY);if(d!=null)return d;const h=heightAt(x,z);return h<-.3?Math.max(h,-.62):h;}
+function groundY(x,z,curY){const d=deckAt(x,z,curY);if(d!=null)return d;const h=heightAt(x,z);if(h>=-.3)return h;const w=ljWade(x,z);return w==null?Math.max(h,-.62):Math.max(h,Math.min(-.3,w-.24));}
 function findWalkableNear(x,z){for(let r=0;r<14;r+=.7){const n=Math.max(1,Math.round(r*3));for(let i=0;i<n;i++){const a=i/n*Math.PI*2;const px=x+Math.cos(a)*r,pz=z+Math.sin(a)*r;if(walkable(px,pz)&&!collides(px,pz,.5)&&heightAt(px,pz)>-.3)return {x:px,z:pz};}}return {x,z};}
 
 /* =========================================================
@@ -4378,6 +4739,7 @@ function updateLabels(){
     else if(L.kind==='dog')show=dogT>0&&!over;
     else if(L.kind==='wish')show=true;
     else if(L.kind==='npcsay')show=!L.hide&&!over&&!CINE.active&&L.pos.distanceTo(ref)<L.far;
+    else if(L.kind==='guide')show=!L.hide&&!over&&!CINE.active&&L.pos.distanceTo(ref)<L.far;
     else if(L.kind==='race')show=!L.hide&&RACE.phase!=='idle'&&L.pos.distanceTo(ref)<L.far;
     else if(L.kind==='peer'){show=!L.hide&&(over||L.pos.distanceTo(ref)<90);if(over)sc=.85;}
     if(show){_v.copy(L.pos).project(camera);if(_v.z>1||_v.x<-1.2||_v.x>1.2||_v.y<-1.2||_v.y>1.2)show=false;}
@@ -4777,7 +5139,7 @@ function updateSheep(dt,tt){
   }
   const spd=moved/Math.max(dt,1e-4);SHEEP.speed=lerp(SHEEP.speed,spd,Math.min(1,dt*10));
   const gy=groundY(SHEEP.x,SHEEP.z,SHEEP.y);SHEEP.y=lerp(SHEEP.y,gy,Math.min(1,dt*14));
-  SHEEP.wading=heightAt(SHEEP.x,SHEEP.z)<-.3&&deckAt(SHEEP.x,SHEEP.z,SHEEP.y)==null;
+  {const h=heightAt(SHEEP.x,SHEEP.z);const w=h<-.3?ljWade(SHEEP.x,SHEEP.z):null;SHEEP.wading=h<-.3&&deckAt(SHEEP.x,SHEEP.z,SHEEP.y)==null&&(w==null||SHEEP.y<w+.02);}
   if(SHEEP.wading&&SHEEP.speed>.5){rippleT-=dt;if(rippleT<=0){ripple(SHEEP.x,riverSurfAt(SHEEP.x,SHEEP.z)+.02,SHEEP.z);rippleT=.28;}}
   if(!SHEEP.wading&&SHEEP.speed>11){dustT-=dt;if(dustT<=0){poof(SHEEP.x-Math.sin(SHEEP.yaw)*.5,SHEEP.y,SHEEP.z-Math.cos(SHEEP.yaw)*.5,2,true);dustT=.11;}}
   const amp=clamp(SHEEP.speed/8,0,1.3);SHEEP.phase+=dt*(4+SHEEP.speed*1.25);
@@ -4841,6 +5203,7 @@ function findInteract(){
   for(const id in GSPOTS){const g=GSPOTS[id];if(Math.hypot(SHEEP.x-g.x,SHEEP.z-g.z)<2.4)return {type:'game',id:ZONES[id].game.id,zid:id,label:t('p_game',{n:zt(ZONES[id],'game').name})};}
   if(Math.hypot(SHEEP.x-SPACEPORT.x,SHEEP.z-SPACEPORT.z)<5.4)return {type:'space',label:t('p_space')};
   for(const id in LSPOTS){const L=LSPOTS[id];if(Math.hypot(SHEEP.x-L.x,SHEEP.z-L.z)<LS_R*.95)return {type:'pad',zid:id,label:t('p_pad')+'・'+t('pad_cost',{c:LANTERN_COST})};}
+  for(const G of GUIDES)if(Math.hypot(SHEEP.x-G.x,SHEEP.z-G.z)<2.4)return {type:'guide',home:G.r.id,label:t('p_guide')};
   let best=null,bd=1e9;
   for(const p of POIS){const d=Math.hypot(SHEEP.x-p.x,SHEEP.z-p.z);const reach=p.reach||3.4;if(d<reach&&d<bd){bd=d;best=p;}}
   const ns=nearestStation(SHEEP.x,SHEEP.z);
@@ -4871,7 +5234,7 @@ function renderInvite(a){
 }
 $('invite').addEventListener('click',e=>{const b=e.target.closest('[data-inv]');if(!b)return;const a=promptAct;if(!a||a.type!=='game')return;
   if(b.dataset.inv==='play')openGame(a.id);else{INV_SKIP[a.zid]=true;promptKey='';updatePrompt();}});
-function doInteract(){const a=promptAct;if(!a)return;if(a.type==='game')openGame(a.id);else if(a.type==='pad')openWish(a.zid);else if(a.type==='poi')openPOI(a.poi);else if(a.type==='space')openSpace();else if(a.type==='train')openTrain();}
+function doInteract(){const a=promptAct;if(!a)return;if(a.type==='game')openGame(a.id);else if(a.type==='pad')openWish(a.zid);else if(a.type==='poi')openPOI(a.poi);else if(a.type==='space')openSpace();else if(a.type==='train')openTrain();else if(a.type==='guide')openTourPicker(a.home);}
 $('prompt').addEventListener('click',doInteract);
 
 /* =========================================================
@@ -4880,13 +5243,18 @@ $('prompt').addEventListener('click',doInteract);
 let sheetKind=null,sheetRe=null;
 function openSheet(kind,eyebrow,title,html,re){
   sheetKind=kind;sheetRe=re||null;$('sheetEyebrow').textContent=eyebrow;$('sheetTitle').textContent=title;$('sheetBody').innerHTML=html;$('sheet').hidden=false;$('sheetBody').scrollTop=0;
-  for(const [k,id] of [['sheep','tSheep'],['list','tList'],['train','tTrain'],['stamps','tStamp']])$(id).classList.toggle('on',k===kind);
+  for(const [k,id] of [['sheep','tSheep'],['list','tList'],['train','tTrain'],['stamps','tStamp'],['tour','tTour']])$(id).classList.toggle('on',k===kind);
 }
-function closeSheet(){$('sheet').hidden=true;sheetKind=null;sheetRe=null;for(const id of ['tSheep','tList','tTrain','tStamp'])$(id).classList.remove('on');canvas.focus({preventScroll:true});}
+function closeSheet(){$('sheet').hidden=true;sheetKind=null;sheetRe=null;for(const id of ['tSheep','tList','tTrain','tStamp','tTour'])$(id).classList.remove('on');canvas.focus({preventScroll:true});}
 $('sheetClose').addEventListener('click',closeSheet);
 $('sheetBody').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;
   if(a==='poi')openPOI(POIS.find(q=>q.id===v));
   else if(a==='gopoi')goPOI(POIS.find(q=>q.id===v));
+  else if(a==='tourgo')startTour(v);
+  else if(a==='photo'){const [k,i]=v.split(':');openPhoto(k,+i||0);}
+  else if(a==='tournext')tourNext();
+  else if(a==='tourend')endTour();
+  else if(a==='tourpick'){endTour();openTourPicker(null);}
   else if(a==='buy')buyFood(POIS.find(q=>q.id===v));
   else if(a==='space')openSpaceInfo();
   else if(a==='spto')goSpaceport();
@@ -4925,11 +5293,35 @@ function goPOI(p){
 }
 const catChip=c=>`<span class="cat"><i style="background:${CAT_COLORS[c]}"></i>${esc(catName(c))}</span>`;
 /* Google Maps: each spot checked on Google Maps (name as Google lists it, lat, lng, place id); spots Google does not list open at their position */
-const GMAP={"sf_station": ["十分車站", 25.040984, 121.774972, "0x345d50e7eb444ba9:0x782f40fafb55f0c2"], "sf_street": ["十分老街", 25.042397, 121.776366, "0x345d512fffffffff:0xf6dec4403a7273be"], "sf_lanternshop": ["十分老街", 25.042397, 121.776366, "0x345d512fffffffff:0xf6dec4403a7273be"], "sf_jingan": ["靜安吊橋", 25.041251, 121.776163, "0x345d50e7de6fdce5:0x9fd726de1940258"], "sf_visitor": ["十分遊客中心", 25.047389, 121.782853, "0x345d50dcf59d8e03:0x9998e376049df45a"], "sf_siguang": ["四廣潭吊橋", 25.047433, 121.783301, "0x345d50edc1ffebd7:0x8b7c6216b13fab93"], "sf_guanpu": ["觀瀑吊橋", 25.048711, 121.785404, "0x345d50f27dcaa011:0xc11b1e44ce42b31d"], "sf_parking": ["十分停車場", 25.046822, 121.782406, ""], "sf_eyeglass": ["眼鏡洞瀑布", 25.048874, 121.784984, "0x345d50f27b3adfb1:0x20a81e4de01025e7"], "sf_falls": ["十分瀑布", 25.048961, 121.787451, "0x345d50f2cb669ef1:0xb011f7e3a0982949"], "sf_coalmuseum": ["新平溪煤礦博物園區", 25.052447, 121.773247, "0x345d50fb1e0989b1:0x4b0b4d8d7578d8df"], "sf_wing": ["十分溜哥燒烤雞翅包飯", 25.041282, 121.775348, "0x345d50e89a4a797b:0x6df5875a4c06675d"], "sf_louzaicuo": ["十分樓仔厝咖啡民宿", 25.042129, 121.776589, "0x345d51011db7703b:0x8de55d61392b58e8"], "sf_tofu": ["十分寶桂臭豆腐", 25.042117, 121.776185, "0x345d51356e99b25b:0x4ff195b5b24c48f1"], "sf_bao": ["蒸珍飽", 25.044244, 121.778872, "0x345d51005dffd4cb:0xe6f3d462d8dcd430"], "sf_yuyuan": ["遇見芋圓", 25.044258, 121.778893, "0x345d512c5191fb49:0x4a0bddf5cc0d473d"], "sf_amei": ["阿美的食堂", 25.044051, 121.778706, "0x345d50e7c245ff6f:0xbd5fa4a054292913"], "sf_beef": ["十分河邊牛肉麵店", 25.044999, 121.777429, "0x345d50e8b3641a0f:0x9f2c591bed99aa95"], "sf_peanutice": ["十分幸福花生捲冰淇淋", 25.04204, 121.776081, "0x345d50e7d4e444c9:0x9a12500b8598c72f"], "wg_station": ["望古車站", 25.034559, 121.763776, "0x345d5127bb3e886b:0xc6d9bbdeae5c6b44"], "wg_qinghe": ["慶和吊橋遺跡", 25.034139, 121.762539, "0x345d5127b4641dd1:0xe6376130838f89ee"], "wg_falls": ["望古瀑布", 25.034865, 121.758798, "0x345d56b50cc7a499:0xa58efb5dac696ee1"], "wg_trail": ["嶺腳寮登山步道", 25.031346, 121.74852, "0x345d51314e5bd353:0xff0bcb8193bd9e69"], "lj_tsai": ["蔡家洋樓", 25.030901, 121.748796, "0x345d513158133e11:0x8187930c10c6e2a4"], "px_station": ["平溪車站", null, null, "0x345d56b5177335e1:0x5a53904a0361c9b7"], "px_street": ["平溪老街", 25.025276, 121.738846, "0x345d56b46f4a3d4f:0xab9e344066a75fba"], "px_postbox": ["平溪郵局", 25.025917, 121.738595, "0x345d56b4c272dadb:0x7967a924a6a693ab"], "px_shidi": ["石底橋", 25.024651, 121.738756, "0x345d56b4f8bcc5df:0xbd40842388e336ef"], "px_meiyu": ["美玉天燈製作所", 25.025277, 121.739299, "0x345d56b4fc55f329:0x1d9cf24c1902ee1c"], "px_xiaozi": ["孝子山步道", 25.023004, 121.739445, "0x345d56b433383e65:0xfd78c1ec83116b7d"], "px_school": ["新北市立平溪國民中學", 25.023365, 121.733002, "0x345d512fffffffff:0xb7c1d8d0edae97c4"], "px_sausage": ["鐵道熱腸", 25.025205, 121.738881, "0x345d56b4f9de0edb:0x7a923036b482d8cf"], "px_peanut": ["平溪橋頭花生捲冰淇淋", 25.025255, 121.739052, "0x345d514b57f57f01:0xe8871777ed626458"], "px_miancha": ["平溪古早味麵茶", 25.02579, 121.738678, "0x345d56b4ee9f12dd:0xe68c1ee917ff2908"], "px_taro": ["平溪芋圓地瓜圓", 25.025215, 121.738775, "0x345d56b4f74d095d:0xdf552ad925667ffa"], "px_greece": ["平溪小希臘", 25.02497, 121.740537, "0x345d57b69cc83e1f:0xa54a656cc4807d2e"], "px_mishidi": ["覓石底", 25.024961, 121.737822, "0x345d5700035f34dd:0x1b6229102fecd67c"], "jt_station": ["菁桐車站", 25.023926, 121.723899, "0x345d56a9178f0b5b:0x14fc08ebc6fee72f"], "jt_bamboo": ["菁桐車站", 25.023926, 121.723899, "0x345d56a9178f0b5b:0x14fc08ebc6fee72f"], "jt_museum": ["菁桐礦業生活館", 25.023948, 121.724259, "0x345d56ae7f351499:0x4ca25263edbd159a"], "jt_story": ["菁桐老街", 25.023793, 121.723513, "0x345d56a919926f3b:0xed8d5b4994a7eb4e"], "jt_incline": ["菁桐煤礦紀念公園", 25.024816, 121.724462, "0x345d56aec906e939:0xdab3121a791503a3"], "jt_taizi": ["平溪一見菁桐古美術生活", 25.022427, 121.722403, "0x345d570093baf361:0xc14afcce9fad8314"], "jt_yijian": ["平溪一見菁桐古美術生活", 25.022427, 121.722403, "0x345d570093baf361:0xc14afcce9fad8314"], "jt_police": ["菁桐天燈館", 25.023288, 121.722561, "0x345d56a8ffaea861:0x4aea2d9aa1171223"], "jt_dorms": ["菁桐日式宿舍群", 25.021963, 121.721873, "0x345d56a86534a4d7:0x595ba4d0b17cbaad"], "jt_coalcafe": ["碳場咖啡", 25.024101, 121.723156, "0x345d56a9131a2073:0x1d6e16d941d1ec2c"], "jt_hongbao": ["紅寶礦工食堂", 25.023522, 121.722915, "0x345d56a900e22f07:0xa25a4216dcfbb7fa"], "jt_chickenroll": ["楊家雞捲", 25.023791, 121.724103, "0x345d56a922d15971:0xd9ed021c390ed2cd"], "bus_jt": ["菁桐坑", 25.023771, 121.723656, "0x345d56a91bcc8081:0xf4d12687927458c5"], "bus_px": ["平溪老街", 25.025276, 121.738846, ""], "bus_sfl": ["十分寮", 25.044434, 121.77671, "0x345d50e600445ca1:0xe3b4defdade3827e"], "bus_sfv": ["十分遊客中心", 25.047389, 121.782853, "0x345d50dcf59d8e03:0x9998e376049df45a"]};
+const GMAP={px_bell:['平溪 警報鐘亭 平安鐘',null,null],"sf_station": ["十分車站", 25.040984, 121.774972, "0x345d50e7eb444ba9:0x782f40fafb55f0c2"], "sf_street": ["十分老街", 25.042397, 121.776366, "0x345d512fffffffff:0xf6dec4403a7273be"], "sf_lanternshop": ["十分老街", 25.042397, 121.776366, "0x345d512fffffffff:0xf6dec4403a7273be"], "sf_jingan": ["靜安吊橋", 25.041251, 121.776163, "0x345d50e7de6fdce5:0x9fd726de1940258"], "sf_visitor": ["十分遊客中心", 25.047389, 121.782853, "0x345d50dcf59d8e03:0x9998e376049df45a"], "sf_siguang": ["四廣潭吊橋", 25.047433, 121.783301, "0x345d50edc1ffebd7:0x8b7c6216b13fab93"], "sf_guanpu": ["觀瀑吊橋", 25.048711, 121.785404, "0x345d50f27dcaa011:0xc11b1e44ce42b31d"], "sf_parking": ["十分停車場", 25.046822, 121.782406, ""], "sf_eyeglass": ["眼鏡洞瀑布", 25.048874, 121.784984, "0x345d50f27b3adfb1:0x20a81e4de01025e7"], "sf_falls": ["十分瀑布", 25.048961, 121.787451, "0x345d50f2cb669ef1:0xb011f7e3a0982949"], "sf_coalmuseum": ["新平溪煤礦博物園區", 25.052447, 121.773247, "0x345d50fb1e0989b1:0x4b0b4d8d7578d8df"], "sf_wing": ["十分溜哥燒烤雞翅包飯", 25.041282, 121.775348, "0x345d50e89a4a797b:0x6df5875a4c06675d"], "sf_louzaicuo": ["十分樓仔厝咖啡民宿", 25.042129, 121.776589, "0x345d51011db7703b:0x8de55d61392b58e8"], "sf_tofu": ["十分寶桂臭豆腐", 25.042117, 121.776185, "0x345d51356e99b25b:0x4ff195b5b24c48f1"], "sf_bao": ["蒸珍飽", 25.044244, 121.778872, "0x345d51005dffd4cb:0xe6f3d462d8dcd430"], "sf_yuyuan": ["遇見芋圓", 25.044258, 121.778893, "0x345d512c5191fb49:0x4a0bddf5cc0d473d"], "sf_amei": ["阿美的食堂", 25.044051, 121.778706, "0x345d50e7c245ff6f:0xbd5fa4a054292913"], "sf_beef": ["十分河邊牛肉麵店", 25.044999, 121.777429, "0x345d50e8b3641a0f:0x9f2c591bed99aa95"], "sf_peanutice": ["十分幸福花生捲冰淇淋", 25.04204, 121.776081, "0x345d50e7d4e444c9:0x9a12500b8598c72f"], "wg_station": ["望古車站", 25.034559, 121.763776, "0x345d5127bb3e886b:0xc6d9bbdeae5c6b44"], "wg_qinghe": ["慶和吊橋遺跡", 25.034139, 121.762539, "0x345d5127b4641dd1:0xe6376130838f89ee"], "wg_falls": ["望古瀑布", 25.034865, 121.758798, "0x345d56b50cc7a499:0xa58efb5dac696ee1"], "wg_trail": ["嶺腳寮登山步道", 25.031346, 121.74852, "0x345d51314e5bd353:0xff0bcb8193bd9e69"], "lj_tsai": ["蔡家洋樓", 25.030901, 121.748796, "0x345d513158133e11:0x8187930c10c6e2a4"], "px_station": ["平溪車站", null, null, "0x345d56b5177335e1:0x5a53904a0361c9b7"], "px_street": ["平溪老街", 25.025276, 121.738846, "0x345d56b46f4a3d4f:0xab9e344066a75fba"], "px_postbox": ["平溪郵局", 25.025917, 121.738595, "0x345d56b4c272dadb:0x7967a924a6a693ab"], "px_shidi": ["石底橋", 25.024651, 121.738756, "0x345d56b4f8bcc5df:0xbd40842388e336ef"], "px_meiyu": ["美玉天燈製作所", 25.025277, 121.739299, "0x345d56b4fc55f329:0x1d9cf24c1902ee1c"], "px_xiaozi": ["孝子山步道", 25.023004, 121.739445, "0x345d56b433383e65:0xfd78c1ec83116b7d"], "px_school": ["新北市立平溪國民中學", 25.023365, 121.733002, "0x345d512fffffffff:0xb7c1d8d0edae97c4"], "px_sausage": ["鐵道熱腸", 25.025205, 121.738881, "0x345d56b4f9de0edb:0x7a923036b482d8cf"], "px_peanut": ["平溪橋頭花生捲冰淇淋", 25.025255, 121.739052, "0x345d514b57f57f01:0xe8871777ed626458"], "px_miancha": ["平溪古早味麵茶", 25.02579, 121.738678, "0x345d56b4ee9f12dd:0xe68c1ee917ff2908"], "px_taro": ["平溪芋圓地瓜圓", 25.025215, 121.738775, "0x345d56b4f74d095d:0xdf552ad925667ffa"], "px_greece": ["平溪小希臘", 25.02497, 121.740537, "0x345d57b69cc83e1f:0xa54a656cc4807d2e"], "px_mishidi": ["覓石底", 25.024961, 121.737822, "0x345d5700035f34dd:0x1b6229102fecd67c"], "jt_station": ["菁桐車站", 25.023926, 121.723899, "0x345d56a9178f0b5b:0x14fc08ebc6fee72f"], "jt_bamboo": ["菁桐車站", 25.023926, 121.723899, "0x345d56a9178f0b5b:0x14fc08ebc6fee72f"], "jt_museum": ["菁桐礦業生活館", 25.023948, 121.724259, "0x345d56ae7f351499:0x4ca25263edbd159a"], "jt_story": ["菁桐老街", 25.023793, 121.723513, "0x345d56a919926f3b:0xed8d5b4994a7eb4e"], "jt_incline": ["菁桐煤礦紀念公園", 25.024816, 121.724462, "0x345d56aec906e939:0xdab3121a791503a3"], "jt_taizi": ["平溪一見菁桐古美術生活", 25.022427, 121.722403, "0x345d570093baf361:0xc14afcce9fad8314"], "jt_yijian": ["平溪一見菁桐古美術生活", 25.022427, 121.722403, "0x345d570093baf361:0xc14afcce9fad8314"], "jt_police": ["菁桐天燈館", 25.023288, 121.722561, "0x345d56a8ffaea861:0x4aea2d9aa1171223"], "jt_dorms": ["菁桐日式宿舍群", 25.021963, 121.721873, "0x345d56a86534a4d7:0x595ba4d0b17cbaad"], "jt_coalcafe": ["碳場咖啡", 25.024101, 121.723156, "0x345d56a9131a2073:0x1d6e16d941d1ec2c"], "jt_hongbao": ["紅寶礦工食堂", 25.023522, 121.722915, "0x345d56a900e22f07:0xa25a4216dcfbb7fa"], "jt_chickenroll": ["楊家雞捲", 25.023791, 121.724103, "0x345d56a922d15971:0xd9ed021c390ed2cd"], "bus_jt": ["菁桐坑", 25.023771, 121.723656, "0x345d56a91bcc8081:0xf4d12687927458c5"], "bus_px": ["平溪老街", 25.025276, 121.738846, ""], "bus_sfl": ["十分寮", 25.044434, 121.77671, "0x345d50e600445ca1:0xe3b4defdade3827e"], "bus_sfv": ["十分遊客中心", 25.047389, 121.782853, "0x345d50dcf59d8e03:0x9998e376049df45a"]};
 function mapsUrl(p){const g=GMAP[p.key];const ll=g&&g[1]!=null?{lat:g[1],lon:g[2]}:ungeo(p.x,p.z);
+  if(g&&g[1]==null)return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(g[0])}`;   // not surveyed: let Maps find it by name
   if(g&&g[3])return `https://www.google.com/maps/place/${encodeURIComponent(g[0])}/@${ll.lat.toFixed(6)},${ll.lon.toFixed(6)},17z/data=!4m2!3m1!1s${g[3]}`;
   return `https://www.google.com/maps/search/?api=1&query=${ll.lat.toFixed(6)}%2C${ll.lon.toFixed(6)}`;}
-function openPOI(p){
+/* real photos for the stops of the guided walk: freely licensed pictures from Wikimedia Commons, each shown with its author and licence
+   and loaded straight from Wikimedia (no referrer sent). [path on Commons, author, licence, original width, thumb width, thumb height] */
+const PHOTOS={"wg_station":[["3/3e/TRA_DR1000_at_Wanggu_Station_20161219.jpg","MiNe","CC BY 2.0",3240,500,333],["8/87/TRA_Wanggu_Station_platform_20110806.jpg","JeanHavoc","CC BY-SA 3.0",2048,500,375],["f/fd/%E6%85%B6%E5%92%8C%E6%A9%8B.JPG","Ianbu","CC BY-SA 4.0",2048,500,375]],"wg_qinghe":[["a/a0/TRA_Wanggu_Station_-_3.JPG","JeanHavoc","CC BY-SA 3.0",2048,500,375]],"wg_falls":[["7/7e/%E5%B9%B3%E6%BA%AA%E6%9C%9B%E5%8F%A4%E6%AD%A5%E9%81%93.jpg","Devey Chiou","CC BY-SA 4.0",4032,500,282]],"sf_street":[["0/00/New_Taipei_-_Shifen_Old_Street_%E5%8D%81%E5%88%86%E8%80%81%E8%A1%97_%282025%29_-_IMG_01.jpg","Chainwit.","CC BY 4.0",5712,500,375],["4/47/New_Taipei_-_Shifen_Old_Street_%E5%8D%81%E5%88%86%E8%80%81%E8%A1%97_%282025%29_-_IMG_07.jpg","Chainwit.","CC BY 4.0",5712,500,375],["6/66/New_Taipei_-_Shifen_Old_Street_%E5%8D%81%E5%88%86%E8%80%81%E8%A1%97_%282025%29_-_IMG_10.jpg","Chainwit.","CC BY 4.0",4032,500,375]],"jt_museum":[["0/08/Jingtong_Coal_Mining_Cultural_House_20190914.jpg","Solomon203","CC BY-SA 4.0",4912,500,332],["5/52/%E3%80%90%E6%96%B0%E5%8C%97%E6%99%AF%E9%BB%9E%E3%80%91%E5%B9%B3%E6%BA%AA%E3%80%82%E8%8F%81%E6%A1%90%E3%80%82%E5%8D%81%E5%88%86%E4%B8%80%E6%97%A5%E9%81%8A_%2831901230594%29.jpg","fullfen666","CC BY-SA 2.0",1800,500,333],["8/89/%E3%80%90%E6%96%B0%E5%8C%97%E6%99%AF%E9%BB%9E%E3%80%91%E5%B9%B3%E6%BA%AA%E3%80%82%E8%8F%81%E6%A1%90%E3%80%82%E5%8D%81%E5%88%86%E4%B8%80%E6%97%A5%E9%81%8A_%2832744357175%29.jpg","fullfen666","CC BY-SA 2.0",1800,500,333]],"jt_station":[["2/25/TRA_Jingtong_Station_20190914.jpg","Solomon203","CC BY-SA 4.0",4352,500,375],["b/b8/TRA_Jingtong_Station_front_20130706.jpg","Diahf42","CC BY-SA 3.0",3648,500,375],["d/d8/Jingtong_station_2014_4.jpg","Smiley.toerist","CC BY-SA 4.0",4288,500,375]],"jt_dorms":[["6/61/2021_The_House_of_ShiDi_Colliery_Manage_in_Pingxi.jpg","Taiwankengo","CC BY-SA 4.0",6000,500,333],["7/7c/2021_The_House_of_ShiDi_Colliery_Manage_in_Pingxi_xi.jpg","Taiwankengo","CC BY-SA 4.0",6000,500,333],["b/b4/2021_The_House_of_ShiDi_Colliery_Manage_in_Pingxi_x.jpg","Taiwankengo","CC BY-SA 4.0",6000,500,333]],"jt_bamboo":[["f/f4/Jingtong_Old_Street_wishing_bamboos_20170206.jpg","fullfen666","CC BY-SA 2.0",1800,500,333],["8/8a/Jingtong_Old_Street_wishing_bamboos_20150219.jpg","牛糞","CC BY-SA 3.0",2448,500,500],["0/07/Jingtong_Old_Street_wishing_bamboos_20110424.jpg","tomscoffin","CC BY 2.0",2000,500,752]],"lj_street":[["8/8f/%E5%B6%BA%E8%85%B3%E6%9D%91_Lingjiao_Village_-_panoramio.jpg","lienyuan lee","CC BY 3.0",5396,500,333],["6/62/%E5%B6%BA%E8%85%B3%E8%BB%8A%E7%AB%99_%E5%B0%8F%E8%8A%B1%E9%A1%A7%E7%AB%99.jpg","Ianbu","CC BY-SA 4.0",2048,500,375],["2/29/%E5%B6%BA%E8%85%B3%E8%BB%8A%E7%AB%99_Lingjiao_Station_-_panoramio.jpg","lienyuan lee","CC BY 3.0",4128,500,333]],"lj_tsai":[["e/e2/2020_LingJiaoLiao_Cai_Family_Mansion_i.jpg","Taiwankengo","CC BY-SA 4.0",6000,500,333],["5/52/%E8%94%A1%E5%AE%B6%E6%B4%8B%E6%A8%93_Tsai_Family_Mansion_-_panoramio.jpg","lienyuan lee","CC BY 3.0",5830,500,333],["d/d0/%E8%94%A1%E5%AE%B6%E7%B4%85%E7%A3%9A%E6%B4%8B%E6%A8%93%EF%BC%881%EF%BC%89.jpg","Allervous","CC BY-SA 4.0",4096,500,375]],"lj_falls":[["8/82/Lingjiao_Waterfall.JPG","SSR2000","CC BY-SA 3.0",4000,500,375],["2/2a/2020_Lingjiao_Waterfall.jpg","Taiwankengo","CC BY-SA 4.0",6000,500,333],["9/97/%E5%B6%BA%E8%85%B3%E7%80%91%E5%B8%83.jpg","E21201","CC BY-SA 4.0",2922,500,375]],"px_shelter":[["9/94/Pingsi_080309_14.jpg","ResTpeTw (Wikivoyage)","CC BY-SA 4.0",653,500,375]],"px_bell":[["4/43/Pingsi_080309_15.jpg","ResTpeTw (Wikivoyage)","CC BY-SA 4.0",490,490,653]],"px_guanyin":[["e/e0/Pingsi_080309_13.jpg","ResTpeTw (Wikivoyage)","CC BY-SA 4.0",653,500,375],["9/9b/Pingsi_080309_12.jpg","ResTpeTw (Wikivoyage)","CC BY-SA 4.0",653,500,375],["a/a5/Pingsi_080309_16.jpg","ResTpeTw (Wikivoyage)","CC BY-SA 4.0",653,500,375]]};
+const LIC_URL={'CC BY 2.0':'https://creativecommons.org/licenses/by/2.0/','CC BY 3.0':'https://creativecommons.org/licenses/by/3.0/','CC BY 4.0':'https://creativecommons.org/licenses/by/4.0/','CC BY-SA 2.0':'https://creativecommons.org/licenses/by-sa/2.0/','CC BY-SA 3.0':'https://creativecommons.org/licenses/by-sa/3.0/','CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/'};
+const wmBase=O=>O.split('/').pop();
+const wmImg=(O,w0,sz)=>w0>sz?`https://upload.wikimedia.org/wikipedia/commons/thumb/${O}/${sz}px-${wmBase(O)}`:`https://upload.wikimedia.org/wikipedia/commons/${O}`;
+const wmPage=O=>`https://commons.wikimedia.org/wiki/File:${wmBase(O)}`;
+const phCredit=([O,a,l])=>`© <a href="${esc(wmPage(O))}" target="_blank" rel="noopener noreferrer">${esc(a)}</a> · <a href="${esc(LIC_URL[l]||wmPage(O))}" target="_blank" rel="noopener noreferrer">${esc(l)}</a> · Wikimedia Commons`;
+// where outside pictures are not allowed (an embedded preview, offline) one quick probe tells us, and the cards simply go without photos
+let PH_OK=null;{const im=new Image();im.referrerPolicy='no-referrer';im.onload=()=>PH_OK=true;im.onerror=()=>PH_OK=false;im.src=wmImg(PHOTOS.px_bell[0][0],PHOTOS.px_bell[0][3],500);}
+function photosHTML(p){const L=PHOTOS[p.key];if(!L||!L.length||PH_OK===false)return '';
+  return `<div class="ph-wrap"><div class="ph-strip" data-n="${L.length}">${L.map((r,i)=>`<figure class="ph"><button type="button" class="ph-img" data-act="photo" data-v="${esc(p.key)}:${i}" aria-label="${esc(t('ph_open'))}"><img src="${esc(wmImg(r[0],r[3],500))}" width="${r[4]}" height="${r[5]}" alt="${esc(pt(p,'name'))}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button><figcaption>${phCredit(r)}</figcaption></figure>`).join('')}</div><p class="ph-src">${esc(t('ph_src'))}</p></div>`;}
+// a photo that cannot load (offline, blocked) quietly drops out; if none load, the strip goes too
+function photosWire(root){root.querySelectorAll('.ph img').forEach(im=>im.addEventListener('error',()=>{const f=im.closest('.ph');f.classList.add('ph-err');const w=f.closest('.ph-wrap');if(w&&!w.querySelector('.ph:not(.ph-err)'))w.hidden=true;},{once:true}));}
+const PHV={key:null,i:0};
+function openPhoto(key,i){const L=PHOTOS[key];if(!L)return;PHV.key=key;PHV.i=(i+L.length)%L.length;const r=L[PHV.i];const p=POIS.find(q=>q.key===key);
+  const box=$('phbox');box.dataset.n=L.length;const im=$('phImg');im.src=wmImg(r[0],r[3],960);im.alt=p?pt(p,'name'):'';
+  $('phCap').innerHTML=`<b>${esc(p?pt(p,'name'):'')}</b>${L.length>1?` <span>${PHV.i+1} / ${L.length}</span>`:''}<br>${phCredit(r)}`;box.hidden=false;setTimeout(()=>$('phClose').focus({preventScroll:true}),30);}
+function closePhoto(){$('phbox').hidden=true;$('phImg').removeAttribute('src');PHV.key=null;}
+$('phClose').addEventListener('click',closePhoto);
+$('phPrev').addEventListener('click',()=>openPhoto(PHV.key,PHV.i-1));$('phNext').addEventListener('click',()=>openPhoto(PHV.key,PHV.i+1));
+$('phbox').addEventListener('click',e=>{if(e.target===$('phbox'))closePhoto();});
+addEventListener('keydown',e=>{if($('phbox').hidden)return;if(e.key==='Escape'){closePhoto();e.preventDefault();e.stopImmediatePropagation();}else if(e.key==='ArrowLeft'){openPhoto(PHV.key,PHV.i-1);e.stopImmediatePropagation();}else if(e.key==='ArrowRight'){openPhoto(PHV.key,PHV.i+1);e.stopImmediatePropagation();}},true);
+function openPOI(p,o){
   const z=ZONES[p.zone];
   let coordLine;const gmc=GMAP[p.key];
   if(gmc&&gmc[1]!=null)coordLine=`<p class="note mono">${fmtLL(gmc[1],gmc[2])}・${esc(t('coord_gmap'))}</p>`;
@@ -4937,14 +5329,14 @@ function openPOI(p){
   else if(p.coord==='wiki'&&p.at.geo)coordLine=`<p class="note mono">${fmtLL(p.at.geo[0],p.at.geo[1])}・${esc(t('coord_real'))}</p>`;
   else coordLine=`<p class="note">${esc(t('coord_est'))}</p>`;
   const tip=pt(p,'tip');
-  const html=`<div class="meta">${catChip(p.cat)}<span class="fact">${esc(stname(p.zone))}</span></div>
+  const html=`${o&&o.top||''}${photosHTML(p)}<div class="meta">${catChip(p.cat)}<span class="fact">${esc(stname(p.zone))}</span></div>
   <p class="lede">${esc(pt(p,'desc'))}</p>
   <dl class="kv"><div><dt>${esc(t('k_sig'))}</dt><dd>${esc(pt(p,'sig'))}</dd></div><div><dt>${esc(t('k_why'))}</dt><dd>${esc(pt(p,'why'))}</dd></div>${tip?`<div><dt>${esc(t('k_tip'))}</dt><dd>${esc(tip)}</dd></div>`:''}</dl>
   ${p.buy?buyHTML(p):''}
   ${coordLine}
   ${p.src?`<p class="note">${esc(t('k_src'))}：${p.src.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join('、')}</p>`:''}
-  <div class="row"><button class="btn dark" type="button" data-act="gopoi" data-v="${p.id}">${esc(t('btn_go'))}</button><a class="btn ghost" href="${mapsUrl(p)}" target="_blank" rel="noopener">${esc(t('btn_gmaps'))}</a><button class="btn ghost" type="button" data-act="zone" data-v="${p.zone}">${esc(t('btn_zone',{s:stname(p.zone)}))}</button></div>`;
-  openSheet('poi',`SPOT ${String(p.no).padStart(2,'0')} · ${z.en.toUpperCase()}`,pt(p,'name'),html,()=>openPOI(p));
+  ${o&&o.row?o.row:`<div class="row"><button class="btn dark" type="button" data-act="gopoi" data-v="${p.id}">${esc(t('btn_go'))}</button><a class="btn ghost" href="${mapsUrl(p)}" target="_blank" rel="noopener">${esc(t('btn_gmaps'))}</a><button class="btn ghost" type="button" data-act="zone" data-v="${p.zone}">${esc(t('btn_zone',{s:stname(p.zone)}))}</button></div>`}`;
+  openSheet(o&&o.kind||'poi',o&&o.eyebrow||`SPOT ${String(p.no).padStart(2,'0')} · ${z.en.toUpperCase()}`,pt(p,'name'),html,o&&o.re||(()=>openPOI(p)));photosWire($('sheetBody'));
 }
 const poiRow=p=>`<button class="poi-row" type="button" data-act="poi" data-v="${p.id}"><span class="no">${String(p.no).padStart(2,'0')}</span><span><b><i class="gdot" style="background:${PIN_GROUPS[poiGroup(p)].c}"></i>${esc(pt(p,'name'))}</b><small>${esc(catName(p.cat))}・${esc(pt(p,'sig'))}</small></span><span class="go">${esc(t('row_go'))}</span></button>`;
 function openZone(zid){
@@ -6114,7 +6506,7 @@ $('guide').addEventListener('click',e=>{if(e.target===$('guide')||e.target===$('
 function layoutGuide(){
   const W=innerWidth,H=innerHeight;const narrow=W<640;const notes=[];
   const add=(html,css,cls)=>notes.push(`<div class="gnote ${cls}" style="${Object.entries(css).map(([k,v])=>`${k}:${v}`).join(';')}">${html}</div>`);
-  for(const [id,key] of [['tView','gt_view'],['tSheep','gt_sheep'],['tList','gt_list'],['tTrain','gt_train'],['tStamp','gt_stamp'],['tNames','gt_names'],['tTime','gt_time'],['tHelp','gt_help']]){
+  for(const [id,key] of [['tView','gt_view'],['tSheep','gt_sheep'],['tList','gt_list'],['tTour','gt_tour'],['tTrain','gt_train'],['tStamp','gt_stamp'],['tNames','gt_names'],['tTime','gt_time'],['tHelp','gt_help']]){
     const r=$(id).getBoundingClientRect();add(esc(t(key)),{right:(W-r.left+12)+'px',top:(r.top+r.height/2)+'px',transform:'translateY(-50%)','max-width':narrow?'128px':'200px'},'ar-r');}
   {const r=$('langs').getBoundingClientRect();add(esc(t('g_lang')),{left:r.left+'px',top:(r.bottom+12)+'px','max-width':narrow?'150px':'200px'},'ar-u');}
   {const r=$('musicBtn').getBoundingClientRect();add(esc(t('gt_music')),{left:Math.max(r.left,($('langs').getBoundingClientRect().left+(narrow?160:212)))+'px',top:(r.bottom+12)+'px','max-width':narrow?'120px':'170px'},'ar-u');}
@@ -6860,6 +7252,7 @@ function setLang(l){
   if(wlOpen)renderWish();
   if(introOpen)showIntro(introStep);
   if(guideOpen)showGuide();
+  tourLang();
   if(!$('tipbar').hidden)$('tipText').textContent=t(TIPKEYS[Math.max(0,tipIdx)]);
 }
 document.querySelectorAll('#langs button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
@@ -6869,11 +7262,173 @@ $('tView').addEventListener('click',()=>setView(RIG.mode==='overview'?'follow':'
 $('tSheep').addEventListener('click',()=>sheetKind==='sheep'?closeSheet():openSheepPanel());
 $('tList').addEventListener('click',()=>sheetKind==='list'?closeSheet():openList());
 $('tTrain').addEventListener('click',()=>sheetKind==='train'?closeSheet():openTrain());
+$('tTour').addEventListener('click',()=>sheetKind==='tour'?closeSheet():openTourPicker(curZone));
 $('tStamp').addEventListener('click',()=>sheetKind==='stamps'?closeSheet():openStamps());
 $('tTime').addEventListener('click',cycleTime);
 $('tNames').addEventListener('click',()=>setAllNames(!ALLNAMES));
 $('staChip').addEventListener('click',openFoodList);
 $('tHelp').addEventListener('click',showGuide);
+
+/* =========================================================
+   小羊導遊帶路 — a guided walk. A flag-waving guide sheep waits at 菁桐, 平溪 and 十分 stations; pick one of three routes and it
+   leads the way along the real stops in order, paw prints on the ground, a card at every stop, and at the last one a link to
+   sign up for a real guided tour. The routes follow the published local tours; the real ones may change.
+   ========================================================= */
+const TOUR_URL='https://newtaipei.travel/zh-tw/calendar/detail/3691';
+const TOURS=[
+  {id:'shifen',home:'shifen',c:'#D4552F',stops:['wg_station','wg_qinghe','wg_falls','sf_street']},
+  {id:'jingtong',home:'jingtong',c:'#C9861A',stops:['jt_museum','jt_station','jt_dorms','jt_bamboo']},
+  {id:'pingxi',home:'pingxi',c:'#4E8056',stops:['lj_street','lj_tsai','lj_falls','px_shelter','px_bell','px_guanyin']}];
+const TOUR={on:false,r:null,i:0,phase:'idle',Q:null,path:null,cum:null,len:0,gs:0,lead:null,prints:null,pts:[],chk:0,ride:false,done:(o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{})(store.get('tours',{}))};
+const GUIDES=[];
+const tourName=r=>t('tour_'+r.id);
+const tourStop=(r,i)=>POIS.find(p=>p.key===r.stops[i]);
+const shortName=p=>{const n=pt(p,'name');return n.split(/[・（(·｜]| & | – /)[0].trim()||n;};
+// a guide sheep: cream wool, a yellow scarf and a little flag in the route's colour
+function guideModel(col){
+  const m=makeSheepModel('cream','yellow');
+  const pole=new THREE.Mesh(cyl(.018,.018,1.25,5),M('#6B4E3A'));pole.position.set(.32,1.05,.12);pole.castShadow=true;m.g.add(pole);
+  const sh=new THREE.Shape();sh.moveTo(0,0);sh.lineTo(.42,-.13);sh.lineTo(0,-.27);sh.lineTo(0,0);
+  const fm=new THREE.MeshLambertMaterial({color:col,side:THREE.DoubleSide});const flag=new THREE.Mesh(new THREE.ShapeGeometry(sh),fm);flag.position.set(.33,1.64,.12);flag.castShadow=true;m.g.add(flag);
+  const cap=new THREE.Mesh(new THREE.CylinderGeometry(.14,.17,.08,12),M('#F1A341'));cap.position.set(0,1.27,.52);m.g.add(cap);
+  const brim=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.02,12,1,false,-Math.PI/2,Math.PI),M('#F1A341'));brim.position.set(0,1.24,.6);m.g.add(brim);
+  m.flag=flag;m.fm=fm;slimModel(m);return m;}
+// fold every still part of a guide sheep into one mesh per material, so each one costs a handful of draw calls; the legs and the flag stay apart to move
+function slimModel(m){
+  const keep=new Set([m.flag]);for(const l of m.legs)l.traverse(o=>keep.add(o));
+  m.g.updateMatrixWorld(true);const inv=new THREE.Matrix4(),rel=new THREE.Matrix4();const groups=new Map(),parts=[];
+  m.g.traverse(o=>{if(o.isMesh&&!keep.has(o))parts.push(o);});
+  for(const o of parts){let host=m.g;for(let p=o.parent;p;p=p.parent)if(p===m.body){host=m.body;break;}
+    inv.copy(host.matrixWorld).invert();rel.multiplyMatrices(inv,o.matrixWorld);
+    const g=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();for(const k of Object.keys(g.attributes))if(k!=='position'&&k!=='normal')g.deleteAttribute(k);g.applyMatrix4(rel);
+    const key=(host===m.body?'b':'g')+o.material.uuid;if(!groups.has(key))groups.set(key,{host,mat:o.material,gs:[]});groups.get(key).gs.push(g);o.parent.remove(o);}
+  for(const {host,mat,gs} of groups.values()){const me=new THREE.Mesh(mergeGeometries(gs),mat);me.castShadow=me.receiveShadow=true;host.add(me);}
+  for(const l of m.legs)l.traverse(o=>{if(o.isMesh)o.castShadow=true;});m.flag.castShadow=true;}
+const guideLabelHTML=(txt)=>`<span class="lbl-guide"><i></i>${esc(txt)}</span>`;
+function buildGuides(){
+  for(const r of TOURS){const z=r.home;const s=STATIONS.find(q=>q.id===z);if(!s)continue;const lc=RAIL.at(s.s);
+    const ps=POIS.filter(p=>p.zone===z);const cx=ps.reduce((a,p)=>a+p.x,0)/Math.max(1,ps.length),cz=ps.reduce((a,p)=>a+p.z,0)/Math.max(1,ps.length);
+    let best=null,bd=1e9;
+    for(const sd of [1,-1])for(const al of [0,1.5,-1.5,3,-3,4.5,-4.5])for(const off of [2.2,3,3.8,4.6,5.4]){const x=s.plat.x+lc.nx*sd*off+lc.tx*al,z2=s.plat.z+lc.nz*sd*off+lc.tz*al;
+      if(!walkable(x,z2)||collides(x,z2,.6)||heightAt(x,z2)<-.2||RAIL.closest(x,z2).d<1.7)continue;const d=Math.hypot(x-cx,z2-cz)+off*.6;if(d<bd){bd=d;best={x,z:z2};}}
+    if(!best)best=findWalkableNear(s.plat.x+lc.nx*3,s.plat.z+lc.nz*3);
+    const m=guideModel(r.c);const y=groundY(best.x,best.z);m.g.position.set(best.x,y,best.z);const yaw=Math.atan2(s.plat.x-best.x,s.plat.z-best.z)+.6;m.g.rotation.y=yaw;scene.add(m.g);
+    const L=addLabel({html:guideLabelHTML(t('guide_lbl')),pos:new THREE.Vector3(best.x,y+2.35,best.z),kind:'guide',far:40,click:()=>openTourPicker(r.id)});
+    GUIDES.push({r,x:best.x,z:best.z,y,yaw,m,L,ph:Math.random()*6});}
+  const lead=guideModel('#F1A341');lead.g.visible=false;scene.add(lead.g);TOUR.lead={m:lead,x:0,z:0,y:0,yaw:0,ph:0,spd:0,L:addLabel({html:guideLabelHTML(t('guide_lbl')),pos:new THREE.Vector3(),kind:'guide',far:36})};TOUR.lead.L.hide=true;
+  const pm=new THREE.InstancedMesh(pawGeo(),new THREE.MeshBasicMaterial({color:'#FFF6E2',transparent:true,opacity:.92,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),420);
+  pm.frustumCulled=false;pm.renderOrder=2;pm.count=0;scene.add(pm);TOUR.prints=pm;
+}
+// a little paw print: a pad and three toes, lying flat
+function pawGeo(){const parts=[];const pad=new THREE.CircleGeometry(.11,14);pad.scale(1,1.1,1);parts.push(pad);
+  for(const [x,y] of [[-.1,.135],[0,.17],[.1,.135]]){const c=new THREE.CircleGeometry(.05,10);c.translate(x,y,0);parts.push(c);}
+  const g=mergeGeometries(parts);g.rotateX(-Math.PI/2);return g;}
+function tourPrints(path,col){
+  const pm=TOUR.prints;if(!pm)return;pm.material.color.set(col).lerp(new THREE.Color('#FFFFFF'),.45);TOUR.pts=[];
+  const D=COIN.dummy;let prev={x:SHEEP.x,z:SHEEP.z},k=0,carry=.6;
+  for(const q of path){const dx=q.x-prev.x,dz=q.z-prev.z;const L=Math.hypot(dx,dz);if(L<1e-4){continue;}const ux=dx/L,uz=dz/L;let s=carry;
+    while(s<L&&TOUR.pts.length<pm.instanceMatrix.count){const side=(k++%2)?1:-1;const x=prev.x+ux*s-uz*.13*side,z=prev.z+uz*s+ux*.13*side;TOUR.pts.push({x,z,y:heightAt(x,z)+.05,yaw:Math.atan2(ux,uz)});s+=.6;}
+    carry=s-L;prev=q;}
+  pm.count=TOUR.pts.length;for(let i=0;i<pm.count;i++){const p=TOUR.pts[i];D.position.set(p.x,p.y,p.z);D.rotation.set(0,p.yaw+Math.PI,0);D.scale.setScalar(1);D.updateMatrix();pm.setMatrixAt(i,D.matrix);}
+  pm.instanceMatrix.needsUpdate=true;pm.visible=pm.count>0;}
+function tourClearPrints(){if(TOUR.prints){TOUR.prints.count=0;TOUR.prints.visible=false;}TOUR.pts=[];}
+// where to stand at a stop (the same spot "go there" uses)
+function tourSpot(p){if(p.model==='waterfall')return {x:WFP.x,z:WFP.z};if(p.lookAt)return findWalkableNear(p.x,p.z);
+  const c=RAIL.closest(p.x,p.z);const rp=RAIL.at(c.s);const dx=rp.x-p.x,dz=rp.z-p.z;const d=Math.hypot(dx,dz)||1;const st=Math.min(d,2.2);return findWalkableNear(p.x+dx/d*st,p.z+dz/d*st);}
+const tourFar=(a,b)=>nearestStation(a.x,a.z).st!==nearestStation(b.x,b.z).st&&Math.hypot(a.x-b.x,a.z-b.z)>22;
+function tourPlan(){
+  const r=TOUR.r,p=tourStop(r,TOUR.i);if(!p)return;const Q=tourSpot(p);TOUR.Q=Q;
+  const path=findPath(SHEEP.x,SHEEP.z,Q.x,Q.z);
+  if(path&&path.length){const pts=[{x:SHEEP.x,z:SHEEP.z},...path];const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i].x-pts[i-1].x,pts[i].z-pts[i-1].z));
+    TOUR.path=pts;TOUR.cum=cum;TOUR.len=cum[cum.length-1];TOUR.gs=Math.min(1.4,TOUR.len);tourPrints(path,r.c);}
+  else{TOUR.path=null;TOUR.len=0;tourClearPrints();}
+  const g=TOUR.lead;const a=TOUR.path?tourAt(TOUR.gs):{x:SHEEP.x+1,z:SHEEP.z};if(Math.hypot(g.x-a.x,g.z-a.z)>3){if(g.m.g.visible)poof(g.x,g.y,g.z,6);g.x=a.x;g.z=a.z;g.y=groundY(a.x,a.z);}
+  g.m.g.visible=true;g.L.hide=false;}
+function tourAt(s){const P=TOUR.path,C=TOUR.cum;if(!P)return {x:TOUR.lead.x,z:TOUR.lead.z,dx:0,dz:1};s=clamp(s,0,TOUR.len);let i=1;while(i<C.length-1&&C[i]<s)i++;
+  const a=P[i-1],b=P[i];const L=C[i]-C[i-1]||1;const k=(s-C[i-1])/L;return {x:lerp(a.x,b.x,k),z:lerp(a.z,b.z,k),dx:(b.x-a.x)/L,dz:(b.z-a.z)/L};}
+function openTourPicker(home){
+  if(RIDE.active)return;const cards=TOURS.map(r=>{const ps=r.stops.map(k=>POIS.find(p=>p.key===k)).filter(Boolean);
+      const done=TOUR.done[r.id];const mine=r.home===home;
+      return `<section class="tour-pick${mine?' mine':''}" style="--tc:${r.c}"><div class="tp-head"><b>${esc(tourName(r))}</b><span>${esc(t('tour_theme_'+r.id))}</span>${done?`<em>${esc(t('tour_done_tag'))}</em>`:''}</div>
+        <p class="tp-stops">${ps.map(p=>esc(shortName(p))).join('<i>→</i>')}</p>
+        <div class="row"><span class="tp-meta">${esc(t('tour_n',{n:ps.length}))}</span><button class="btn accent" type="button" data-act="tourgo" data-v="${r.id}">${esc(t('tour_start'))}</button></div></section>`;}).join('');
+  openSheet('tour',t('tour_eyebrow'),t('tour_pick_h'),`<p class="lede">${esc(t('tour_pick_lede'))}</p><div class="tour-picks">${cards}</div><p class="note">${esc(t('tour_route_note'))}</p>`,()=>openTourPicker(home));
+}
+function startTour(id){
+  const r=TOURS.find(q=>q.id===id);if(!r)return;if(RACE.phase!=='idle'){toast(t('tour_busy'));return;}
+  closeSheet();TOUR.on=true;TOUR.r=r;TOUR.i=0;TOUR.phase='at';TOUR.ride=false;
+  const p=tourStop(r,0);goPOI(p);const g=TOUR.lead;g.m.fm.color.set(r.c);
+  {const a=SHEEP.yaw;const x=SHEEP.x+Math.sin(a)*1.5+Math.cos(a)*.9,z=SHEEP.z+Math.cos(a)*1.5-Math.sin(a)*.9;const q=walkable(x,z)&&!collides(x,z,.3)?{x,z}:findWalkableNear(x,z);g.x=q.x;g.z=q.z;g.y=groundY(q.x,q.z);g.yaw=Math.atan2(SHEEP.x-g.x,SHEEP.z-g.z);}
+  g.m.g.visible=true;g.L.hide=false;poof(g.x,g.y,g.z,8);sfx('pop');tourClearPrints();TOUR.path=null;
+  renderTour();openTourStop();
+}
+function tourNext(){if(!TOUR.on)return;if(TOUR.i>=TOUR.r.stops.length-1){renderTour();return;}TOUR.i++;TOUR.phase='lead';closeSheet();tourPlan();renderTour();}
+function tourArrive(){TOUR.phase='at';tourClearPrints();if(MOVE_T&&TOUR.auto){MOVE_T=null;}TOUR.auto=false;sfx('pop');haptic(10);
+  {const p=tourStop(TOUR.r,TOUR.i);const L=p.model==='waterfall'?RIVER.at(SW):p.lookAt||p;if(Math.hypot(L.x-SHEEP.x,L.z-SHEEP.z)>1&&RIG.mode!=='overview')RIG.yaw=Math.atan2(SHEEP.x-L.x,SHEEP.z-L.z);}
+  const last=TOUR.i>=TOUR.r.stops.length-1;
+  if(last){TOUR.phase='done';const first=!TOUR.done[TOUR.r.id];TOUR.done[TOUR.r.id]=todayStr();store.set('tours',TOUR.done);if(first){coinsAdd(30);toast(t('tour_reward',{n:30}));}sfx('clear');}
+  renderTour();openTourStop();}
+function endTour(){TOUR.on=false;TOUR.phase='idle';TOUR.path=null;tourClearPrints();const g=TOUR.lead;if(g){if(g.m.g.visible)poof(g.x,g.y,g.z,6);g.m.g.visible=false;g.L.hide=true;}
+  $('tour').hidden=true;if(sheetKind==='tourstop')closeSheet();}
+function tourAuto(){if(!TOUR.on||!TOUR.Q)return;walkTo(TOUR.Q.x,TOUR.Q.z);if(ROUTE.mesh)ROUTE.mesh.visible=false;TOUR.auto=true;}
+function tourTrain(){const p=tourStop(TOUR.r,TOUR.i);if(!p)return;const st=nearestStation(p.x,p.z).st;TOUR.ride=true;rideTo(st);}
+function tourJump(){const p=tourStop(TOUR.r,TOUR.i);if(!p)return;goPOI(p);}
+const tourCTA=()=>`<div class="tour-cta"><p><b>${esc(t('tour_cta_h'))}</b>${esc(t('tour_cta_p'))}</p><a class="btn accent" href="${TOUR_URL}" target="_blank" rel="noopener noreferrer">${esc(t('tour_cta_btn'))} →</a><small>${esc(t('tour_cta_note'))}</small></div>`;
+function openTourStop(){
+  if(!TOUR.on)return;const r=TOUR.r,i=TOUR.i,p=tourStop(r,i);if(!p)return;const n=r.stops.length,last=i===n-1;const nx=last?null:tourStop(r,i+1);
+  const top=`<div class="tour-banner" style="--tc:${r.c}"><b>${esc(t('tour_stop_n',{i:i+1,n}))}</b><span>${esc(tourName(r))}・${esc(t('guide_lbl'))}</span></div>`;
+  const row=last?`${tourCTA()}<div class="row"><button class="btn ghost" type="button" data-act="tourpick">${esc(t('tour_again'))}</button><button class="btn ghost" type="button" data-act="tourend">${esc(t('tour_end'))}</button></div>`
+    :`<div class="row"><button class="btn accent" type="button" data-act="tournext">${esc(t('tour_next',{n:shortName(nx)}))} →</button><button class="btn ghost" type="button" data-act="tourend">${esc(t('tour_end'))}</button></div>`;
+  openPOI(p,{top,row,kind:'tourstop',eyebrow:`${t('tour_eyebrow')} · ${tourName(r)}`,re:openTourStop});
+}
+function renderTour(){
+  const el=$('tour');if(!TOUR.on){el.hidden=true;return;}const r=TOUR.r,n=r.stops.length,i=TOUR.i,p=tourStop(r,i);
+  let say,btns='';
+  if(TOUR.phase==='done'){say=t('tour_say_done');btns=`<a class="btn accent" href="${TOUR_URL}" target="_blank" rel="noopener noreferrer">${esc(t('tour_cta_btn'))} →</a><button class="btn ghost" type="button" data-tour="pick">${esc(t('tour_again'))}</button>`;}
+  else if(TOUR.phase==='at'){say=t(i===0?'tour_say_first':'tour_say_at',{n:shortName(p)});btns=`<button class="btn accent" type="button" data-tour="next">${esc(t('tour_next',{n:shortName(tourStop(r,i+1))}))} →</button><button class="btn ghost" type="button" data-tour="card">${esc(t('tour_card'))}</button>`;}
+  else{const far=tourFar({x:SHEEP.x,z:SHEEP.z},p);say=t(far?'tour_say_far':'tour_say_lead',{n:shortName(p),s:stname(nearestStation(p.x,p.z).st.id)});
+    btns=far?`<button class="btn accent" type="button" data-tour="train">${esc(t('tour_train',{s:stname(nearestStation(p.x,p.z).st.id)}))}</button><button class="btn ghost" type="button" data-tour="auto">${esc(t('tour_walk'))}</button>`
+      :`<button class="btn accent" type="button" data-tour="auto">${esc(t('tour_auto'))}</button>${TOUR.path?'':`<button class="btn ghost" type="button" data-tour="jump">${esc(t('tour_jump'))}</button>`}`;}
+  const dots=r.stops.map((k,j)=>{const q=POIS.find(o=>o.key===k);const cls=j<i||(j===i&&TOUR.phase!=='lead')?'done':j===i?'cur':'';return `<li class="${cls}"><i></i><span>${esc(q?shortName(q):k)}</span></li>`;}).join('');
+  el.style.setProperty('--tc',r.c);el.hidden=false;
+  el.innerHTML=`<div class="tour-top"><span class="tour-av" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="13" cy="18" r="7" fill="#F1DFBF"/><circle cx="19" cy="18" r="7" fill="#F1DFBF"/><circle cx="16" cy="14" r="7" fill="#F1DFBF"/><ellipse cx="16" cy="20" rx="4.2" ry="4.8" fill="#5A4334"/><path d="M24 3v19" stroke="#6B4E3A" stroke-width="1.6"/><path d="M24.5 3.5l6 2.2-6 2.3z" fill="var(--tc)"/></svg></span>
+    <div class="tour-txt"><p class="eyebrow">${esc(t('guide_lbl'))}｜${esc(tourName(r))}・${esc(t('tour_stop_n',{i:i+1,n}))}</p><p class="tour-say">${esc(say)}</p></div>
+    <button class="icon-btn sm" type="button" data-tour="end" aria-label="${esc(t('tour_end'))}">✕</button></div>
+    <ol class="tour-dots">${dots}</ol><div class="row">${btns}</div>`;
+}
+$('tour').addEventListener('click',e=>{const b=e.target.closest('[data-tour]');if(!b)return;const a=b.dataset.tour;
+  if(a==='end')endTour();else if(a==='next')tourNext();else if(a==='card')openTourStop();else if(a==='auto')tourAuto();else if(a==='train')tourTrain();else if(a==='jump')tourJump();else if(a==='pick'){endTour();openTourPicker(null);}});
+function tourLang(){for(const G of GUIDES)G.L.el.innerHTML=guideLabelHTML(t('guide_lbl'));if(TOUR.lead)TOUR.lead.L.el.innerHTML=guideLabelHTML(t('guide_lbl'));renderTour();}
+function animGuide(m,ph,spd,tt){const sw=Math.sin(ph)*.55*spd;m.legs[0].rotation.x=sw;m.legs[1].rotation.x=-sw;m.legs[2].rotation.x=-sw;m.legs[3].rotation.x=sw;
+  m.flag.rotation.y=Math.sin(tt*3.1+ph)*.35;m.body.position.y=Math.abs(Math.sin(ph))*.05*spd;}
+function updateTour(dt){
+  for(const G of GUIDES){const near=Math.hypot(SHEEP.x-G.x,SHEEP.z-G.z)<7;let dd=(near?Math.atan2(SHEEP.x-G.x,SHEEP.z-G.z):G.yaw)-G.m.g.rotation.y;dd=Math.atan2(Math.sin(dd),Math.cos(dd));G.m.g.rotation.y+=dd*Math.min(1,dt*4);
+    G.ph+=dt*1.2;animGuide(G.m,0,0,TT+G.ph);}
+  if(!TOUR.on)return;const g=TOUR.lead,r=TOUR.r,p=tourStop(r,TOUR.i);
+  if(RACE.phase!=='idle'||SPACE.open){endTour();return;}
+  let moving=false;
+  if(TOUR.phase==='lead'){
+    if(TOUR.ride&&!RIDE.active){TOUR.ride=false;tourPlan();renderTour();}
+    if(!SHEEP.hidden){
+      const dP=Math.hypot(SHEEP.x-p.x,SHEEP.z-p.z),dQ=TOUR.Q?Math.hypot(SHEEP.x-TOUR.Q.x,SHEEP.z-TOUR.Q.z):1e9;
+      if(dQ<1.1||dP<Math.min(p.reach||3.4,3.2)){tourArrive();return;}
+      // the guide walks the path a few steps ahead, waiting whenever the walker falls behind
+      if(TOUR.path){const gp=tourAt(TOUR.gs);const dS=Math.hypot(SHEEP.x-gp.x,SHEEP.z-gp.z);
+        const v=dS>4.2?0:dS<2.4?9.5:6.8;if(v>0&&TOUR.gs<TOUR.len){TOUR.gs=Math.min(TOUR.len,TOUR.gs+v*dt);moving=true;}
+        const q=tourAt(TOUR.gs);g.x=q.x;g.z=q.z;const fx=moving?q.dx:SHEEP.x-g.x,fz=moving?q.dz:SHEEP.z-g.z;let dd=Math.atan2(fx,fz)-g.yaw;dd=Math.atan2(Math.sin(dd),Math.cos(dd));g.yaw+=dd*Math.min(1,dt*8);}
+      // wandered off the paw prints, or came back from a train ride far away: plan again from here
+      TOUR.chk-=dt;if(TOUR.chk<=0){TOUR.chk=1;let near=1e9;for(let k=0;k<TOUR.pts.length;k+=3)near=Math.min(near,Math.hypot(TOUR.pts[k].x-SHEEP.x,TOUR.pts[k].z-SHEEP.z));
+        if(!TOUR.path||near>7||Math.hypot(g.x-SHEEP.x,g.z-SHEEP.z)>14){if(!MOVE_T||!TOUR.auto){tourPlan();renderTour();}}}
+      // prints the walker has passed fade away
+      const pm=TOUR.prints;if(pm&&pm.count){const D=COIN.dummy;let ch=false;for(let k=0;k<TOUR.pts.length;k++){const q=TOUR.pts[k];if(!q.gone&&Math.hypot(q.x-SHEEP.x,q.z-SHEEP.z)<.5){for(let m=0;m<=k;m++)if(!TOUR.pts[m].gone){TOUR.pts[m].gone=true;D.position.set(0,-50,0);D.scale.setScalar(.001);D.updateMatrix();pm.setMatrixAt(m,D.matrix);ch=true;}}}if(ch)pm.instanceMatrix.needsUpdate=true;}
+    }else if(RIDE.active&&TOUR.ride){// riding: the guide hops ahead to the next stop
+      const Q=tourSpot(p);if(Math.hypot(g.x-Q.x,g.z-Q.z)>2){poof(g.x,g.y,g.z,5);g.x=Q.x+.8;g.z=Q.z+.6;g.y=groundY(g.x,g.z);}}
+  }else if(!SHEEP.hidden){let dd=Math.atan2(SHEEP.x-g.x,SHEEP.z-g.z)-g.yaw;dd=Math.atan2(Math.sin(dd),Math.cos(dd));g.yaw+=dd*Math.min(1,dt*5);
+    if(Math.hypot(SHEEP.x-g.x,SHEEP.z-g.z)>9&&TOUR.phase!=='lead'){const a=SHEEP.yaw;const q=findWalkableNear(SHEEP.x+Math.sin(a)*1.5,SHEEP.z+Math.cos(a)*1.5);poof(g.x,g.y,g.z,5);g.x=q.x;g.z=q.z;poof(g.x,groundY(g.x,g.z),g.z,6);}}
+  g.spd=lerp(g.spd,moving?1:0,Math.min(1,dt*8));g.ph+=dt*9*g.spd;g.y=lerp(g.y,groundY(g.x,g.z,g.y),Math.min(1,dt*10));
+  g.m.g.position.set(g.x,g.y,g.z);g.m.g.rotation.y=g.yaw;animGuide(g.m,g.ph,g.spd,TT);g.L.pos.set(g.x,g.y+2.35,g.z);
+  const show=!SHEEP.hidden||TOUR.phase==='lead';g.m.g.visible=show;g.L.hide=!show||gameOpen;$('tour').hidden=gameOpen||CINE.active||sheetKind==='tourstop'||sheetKind==='tour'||!!SHEEP.hidden&&!RIDE.active;
+}
 
 /* =========================================================
    main loop
@@ -6915,7 +7470,7 @@ function updateViewOffset(dt){
 function world(dt){
   TT+=dt;
   applyTime(dt);
-  GTIME.value=TT;PXK.value=2*Math.tan(camera.fov*Math.PI/360)/Math.max(1,renderer.domElement.height);updateSheep(dt,TT);ambTick(dt);updateEat(dt);updateCoins(dt);updateRoute();updateCine(dt);mpUpdate(dt);raceUpdate(dt);updateAmbientTrain(dt);updateRide(dt);trainSafety(dt);updateCrossing(dt,TT);
+  GTIME.value=TT;PXK.value=2*Math.tan(camera.fov*Math.PI/360)/Math.max(1,renderer.domElement.height);updateSheep(dt,TT);ambTick(dt);updateEat(dt);updateCoins(dt);updateRoute();updateTour(dt);updateCine(dt);mpUpdate(dt);raceUpdate(dt);updateAmbientTrain(dt);updateRide(dt);trainSafety(dt);updateCrossing(dt,TT);
   ambT-=dt;if(ambT<=0){ambT=(TIMEV.night>.4?2.1:4)*RR(.7,1.3);if(LANTERNS.length<38)ambientLantern();}
   updateLanterns(dt,TT);updateParticles(dt);updateFireflies(TT);updateNPCs(dt);updateNpcSay(dt);updateDogs(dt,TT);updateEgrets(dt,TT);updateBirds(dt,TT);
   for(const f of ANIM)f(dt,TT);
@@ -6949,9 +7504,10 @@ async function boot(){
     try{await Promise.race([document.fonts.load('900 40px "Noto Sans TC"'),new Promise(r=>setTimeout(r,2500))]);}catch(e){}
     buildStations();buildCrossing();buildPOIs();buildSpaceport();
     RNG=mulberry32(20261023);for(let i=0;i<159;i++)rnd();   // the towns always start from the same dice (the layout of v34), however many rolls the landmarks above used
+    HGTN=HGT;if(HGT0)HGT=HGT0;   // the towns, trees and ground cover roll their dice on the ground as it was before 嶺腳瀑布's gorge (ljFix settles them afterwards)
     buildTowns();buildPoles();buildStreetPoles();
     await setLoad('load_5',.74);
-    buildTrees();buildGround();buildClouds();buildLanternSpots();bake();buildCollGrid();buildFireflies();buildGameSpots();
+    buildTrees();buildGround();buildClouds();buildLanternSpots();HGT=HGTN;buildBellHill();ljLate();bake();buildCollGrid();buildFireflies();buildGameSpots();
     await setLoad('load_6',.9);
     buildSheep();
     TRAIN=makeTrain();RIDE.T=makeTrain();RIDE.T.g.visible=false;
@@ -6960,7 +7516,7 @@ async function boot(){
     {const sp=RAIL.at(ZONES.shifen.s-3);const ox=sp.x-sp.nx*1.45,oz=sp.z-sp.nz*1.45;SHEEP.x=ox;SHEEP.z=oz;SHEEP.y=groundY(ox,oz);SHEEP.yaw=Math.atan2(sp.nx,sp.nz);}
     buildNPCs();buildDogs();buildEgrets();buildBirds();buildCollGrid();buildCoins();
     applyGrain();sharpMaps();
-    buildLabels();buildMinimapTerrain();buildMinimapNames();setupJoystick();updateStampCount();updateGMax();updateMusicBtn();
+    buildLabels();buildGuides();buildMinimapTerrain();buildMinimapNames();setupJoystick();updateStampCount();updateGMax();updateMusicBtn();
     if(LANG!=='zh'){try{document.fonts.load(`700 15px ${FONTS[LANG]}`).then(()=>buildMinimapNames());}catch(e){}}
     applyPref();timeFrom=null;timeK=0;applyTime(1);
     const seen=store.get('introSeen',false);
