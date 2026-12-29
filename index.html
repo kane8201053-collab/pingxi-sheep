@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="平溪線 3D 小羊漫遊：依真實地圖重建的十分、平溪、菁桐老街，撿小羊幣買小吃補體力、放天燈，小遊戲，挑戰最終關卡「天燈太空航空站」打倒大魔王，還能開房間和朋友一起賽跑。">
-<meta property="og:title" content="平溪線小羊漫遊 Pingxi Line Sheep Stroll">
+<meta name="description" content="平溪小羊漫遊：平溪線 3D 導覽遊戲，依真實地圖重建的十分、平溪、菁桐老街，撿小羊幣買小吃補體力、放天燈，小遊戲，挑戰最終關卡「天燈太空航空站」打倒大魔王，還能開房間和朋友一起賽跑。">
+<meta property="og:title" content="平溪小羊漫遊 Pingxi Sheep Stroll">
 <meta property="og:description" content="跟著小羊導遊走五條平溪體驗遊路線，逛老街、看瀑布、放天燈。手機打開就能玩，不用下載。">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="平溪線小羊漫遊">
+<meta property="og:site_name" content="平溪小羊漫遊">
 <meta property="og:image" content="cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -17,7 +17,7 @@
 <meta name="theme-color" content="#FAF5EC">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M14 6h36l-7 40H21z' fill='%23D4552F'/%3E%3Cpath d='M21 46h22l-2 6H23z' fill='%23F1C641'/%3E%3Cellipse cx='32' cy='58' rx='4' ry='5' fill='%23F59A3A'/%3E%3C/svg%3E">
 <style>*,*::before,*::after{box-sizing:border-box}html,body{margin:0;padding:0}</style>
-<title>平溪線小羊漫遊</title>
+<title>平溪小羊漫遊</title>
 <meta name="claude:search" content="A 3D low-poly web game of the Pingxi railway line in Taiwan: guide a sheep through Jingtong, Pingxi, Lingjiao, Wanggu and Shifen, visit landmarks, play mini-games and release sky lanterns. Five guided walks lead you stop by stop from afternoon to lantern night, with long stories and real photos from Wikimedia Commons on the stop cards. Works in Chinese, English, Japanese and Korean, with shared multiplayer rooms.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -802,6 +802,47 @@ body.racing .tour{display:none!important}
   .intro-card{padding:18px 22px;gap:9px;max-height:calc(100dvh - 24px);overflow-y:auto}.intro-card h2{font-size:21px}.intro-card p.body{font-size:13.5px;line-height:1.6}.intro-actions{margin-top:4px}
 }
 @media (max-width:820px){.sheet.tall{max-height:95%}}
+/* phones: a place card opens at half its old height (about a third of the screen) so the valley stays in view; the arrow, or a swipe up, brings the long version */
+.sheet-btns{display:flex;gap:6px;flex:none}#sheetMore{display:none}#sheetMore svg{display:block;margin:auto;transition:transform .2s}.sheet.big #sheetMore svg{transform:rotate(180deg)}
+@media (max-width:820px),(max-height:520px){
+  .sheet.brief #sheetMore{display:block}
+  .sheet.brief .sheet-head{position:relative;touch-action:none;cursor:grab}
+  .sheet.brief .sheet-head::before{content:"";position:absolute;left:50%;top:6px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--line)}
+  .sheet.shortc{max-height:max(34%,212px);border-radius:18px 18px 0 0}
+  .shortc .sheet-head{align-items:center;padding-top:13px;padding-bottom:7px}
+  .shortc .sheet-head .eyebrow{font-size:9.5px;line-height:1.2}.shortc .sheet-head h2{margin-top:1px;font-size:17px;line-height:1.25}
+  .shortc .sheet-head>div:first-child{min-width:0}.shortc .sheet-head .eyebrow{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .shortc .sheet-head h2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}:root:lang(en) .shortc .sheet-head h2{font-size:15.5px}
+  .shortc .icon-btn{width:34px;height:34px;font-size:14px}
+  .shortc .sheet-body{display:block;padding-top:9px;padding-bottom:12px}
+  .shortc .tour-stop{display:block}
+  .shortc .sheet-body>*,.shortc .tour-stop>*{margin:0 0 9px}.shortc .sheet-body>.tour-stop{margin:0}
+  .shortc .meta,.shortc .ph-src,.shortc .sheet-body>.sign,.shortc .tour-banner{display:none}
+  /* the picture sits beside the text; swipe it, or tap it for the full size */
+  .shortc .ph-wrap{float:left;width:36%;max-width:150px;margin:2px 12px 5px 0!important}
+  .shortc .ph-strip{margin:0;padding:0;gap:6px;scrollbar-width:none}.shortc .ph-strip::-webkit-scrollbar{display:none}.shortc .ph{flex-basis:100%;counter-increment:ph}.shortc .ph-strip{counter-reset:ph}
+  .shortc .ph-img{position:relative}.shortc .ph-img::after{position:absolute;right:5px;bottom:5px;padding:1px 6px;border-radius:9px;background:rgba(24,18,14,.68);color:#fff;font-size:10px;font-weight:700;line-height:1.5}
+  .shortc .ph-strip[data-n="2"] .ph-img::after{content:counter(ph) "/2"}.shortc .ph-strip[data-n="3"] .ph-img::after{content:counter(ph) "/3"}
+  .shortc .ph-img{border-radius:9px;aspect-ratio:4/3}.shortc .ph figcaption{font-size:9px;line-height:1.3;white-space:normal}.shortc .ph figcaption b{font-size:9.5px}
+  .shortc .lede,.shortc .tour-stop .lede,.shortc .tour-p{font-size:13.5px;line-height:1.6}
+  .shortc .kv{display:block}.shortc .kv div{display:block;margin-bottom:4px}.shortc .kv dt,.shortc .kv dd{display:inline;font-size:13px;line-height:1.55}.shortc .kv dt{margin-right:8px;font-size:12px}
+  .shortc .bul,.shortc .reasons,.shortc .tour-see li,.shortc .tour-live p{font-size:13px}.shortc .tour-live{padding:8px 11px}
+  .shortc .buy{clear:both;padding:6px 8px 6px 10px;gap:9px}.shortc .buy b{font-size:13.5px}.shortc .buy small{font-size:11px}
+  .shortc .btn{padding:8px 13px;font-size:13px}.shortc .fact{font-size:11.5px;padding:4px 9px}.shortc .note{font-size:11.5px}
+  .shortc .tour-on,.shortc .row,.shortc section,.shortc .tour-live,.shortc .tour-cta{clear:both}
+  /* on a guided walk the way on to the next stop is always in reach */
+  .shortc .tour-stop>.row:last-child{position:sticky;bottom:-12px;z-index:2;margin:0 0 -12px;padding:8px 0 10px;background:var(--card)}
+}
+@media (max-width:820px) and (min-height:521px){
+  #app.with-card .prompt,#app.with-card .tour,#app.with-card .joywrap,#app.with-card .tipbar{visibility:hidden}
+  #app.with-card .toast{bottom:calc(max(34%,212px) + 14px)}
+}
+@media (max-height:520px){
+  #app.with-card .mini{visibility:hidden}
+  .sheet.shortc{left:auto;right:max(10px,env(safe-area-inset-right,0px));top:calc(10px + env(safe-area-inset-top,0px));bottom:auto;width:min(300px,42vw);max-height:78%;border-radius:18px;padding-bottom:0;animation:slide .32s cubic-bezier(.2,.8,.2,1)}
+  .shortc .sheet-head,.shortc .sheet-body{padding-left:14px;padding-right:12px}
+  .shortc .ph-wrap{float:none;width:auto;max-width:none;margin:0 0 9px!important}.shortc .ph{flex-basis:46%}
+}
 @media (max-height:700px){.pass{padding:11px}.pass-h{margin-bottom:9px}.pass .stamps{gap:9px}.pass .stampbox{padding:8px 6px;gap:4px}.pass .stampbox svg{width:88px;height:88px}}
 @media (max-height:520px){.pass .stamps{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.pass .stampbox svg{width:72px;height:72px}.pass .stampbox b{font-size:11.5px}.pass>p{margin-top:8px;font-size:13.5px}}
 </style>
@@ -814,7 +855,7 @@ body.racing .tour{display:none!important}
   <div class="tl">
     <header class="brand">
       <div class="brand-mark" aria-hidden="true">PINGXI<br>LINE.</div>
-      <div class="brand-text"><b data-i18n="brand_title">平溪線小羊漫遊</b><span><em>4 STATIONS</em><span data-i18n="brand_route">菁桐 ─ 十分</span></span></div>
+      <div class="brand-text"><b data-i18n="brand_title">平溪小羊漫遊</b><span><em>4 STATIONS</em><span data-i18n="brand_route">菁桐 ─ 十分</span></span></div>
     </header>
     <div class="tl-row">
       <div class="langs" id="langs" role="group" aria-label="Language / 語言 / 言語 / 언어">
@@ -893,7 +934,7 @@ body.racing .tour{display:none!important}
   </div>
 
   <aside class="sheet" id="sheet" hidden aria-labelledby="sheetTitle">
-    <header class="sheet-head"><div><p class="eyebrow" id="sheetEyebrow"></p><h2 id="sheetTitle"></h2></div><button class="icon-btn" id="sheetClose" type="button" data-i18n-aria="aria_close" aria-label="關閉面板">✕</button></header>
+    <header class="sheet-head"><div><p class="eyebrow" id="sheetEyebrow"></p><h2 id="sheetTitle"></h2></div><div class="sheet-btns"><button class="icon-btn" id="sheetMore" type="button" aria-expanded="false" aria-controls="sheetBody" data-i18n-aria="aria_more" aria-label="看完整介紹"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.2 8 5.8l4.5 4.4"/></svg></button><button class="icon-btn" id="sheetClose" type="button" data-i18n-aria="aria_close" aria-label="關閉面板">✕</button></div></header>
     <div class="sheet-body" id="sheetBody"></div>
   </aside>
 
@@ -962,7 +1003,7 @@ const FONTS={zh:'"Noto Sans TC"',en:'"Noto Sans TC"',ja:'"Noto Sans JP"',ko:'"No
 const FONT=()=>`${FONTS[LANG]}, "Noto Sans TC", sans-serif`;
 const tight=()=>LANG==='ja'||LANG==='ko';
 
-d('brand_title','平溪線小羊漫遊','Pingxi Line Sheep Stroll','平渓線ひつじさんぽ','핑시선 양 산책');
+d('brand_title','平溪小羊漫遊','Pingxi Sheep Stroll','平渓ひつじさんぽ','핑시 양 산책');
 // 小羊導遊帶路
 d('guide_lbl','小羊導遊','Sheep guide','ひつじガイド','양 가이드');
 d('tool_tour','平溪體驗遊','Pingxi Tours','平渓体験ツアー','핑시 체험 투어');
@@ -1049,6 +1090,7 @@ d('credits','地圖資料 © OpenStreetMap 貢獻者（ODbL）・部分座標參
 d('brand_route','菁桐 ─ 十分','Jingtong ─ Shifen','菁桐 ─ 十分','징퉁 ─ 스펀');
 d('aria_scene','平溪線 3D 互動地圖：用方向鍵或 WASD 讓小羊走路','Pingxi Line 3D map. Walk the sheep with WASD or the arrow keys.','平渓線3Dマップ。WASDか矢印キーでひつじを動かします。','핑시선 3D 지도. WASD나 방향키로 양을 움직여요.');
 d('aria_tools','地圖工具','Map tools','マップの操作','지도 도구');
+d('aria_more','看完整介紹','Show the full card','くわしく見る','자세히 보기');
 d('aria_close','關閉面板','Close panel','パネルを閉じる','패널 닫기');
 d('aria_gclose','離開小遊戲','Leave mini game','ミニゲームを終了','미니게임 나가기');
 d('aria_minimap','平溪線小地圖，點一下可以傳送小羊','Pingxi Line mini map. Tap to teleport the sheep.','平渓線ミニマップ。タップでひつじをワープ。','핑시선 미니맵. 누르면 양이 순간이동해요.');
@@ -1427,7 +1469,7 @@ d('mp_full','這個房間已經滿了（一間最多 8 隻小羊），換一間�
 d('mp_pick','填入房號','Use this code','番号を入れる','번호 넣기');
 d('mp_in','你在房間','You’re in room','いまいる部屋','지금 있는 방');
 d('mp_copy','複製邀請','Copy invite','招待をコピー','초대 복사');
-d('mp_share_text','來「平溪線小羊漫遊」一起玩！房號 {c}，密碼另外告訴你。','Come play Pingxi Line Sheep Stroll with me! Room {c}; I’ll send the password separately.','「平渓線ひつじさんぽ」で一緒に遊ぼう！部屋番号 {c}、パスワードは別で送るね。','“핑시선 양 산책” 같이 해요! 방 번호 {c}, 비밀번호는 따로 알려 줄게요.');
+d('mp_share_text','來「平溪小羊漫遊」一起玩！房號 {c}，密碼另外告訴你。','Come play Pingxi Sheep Stroll with me! Room {c}; I’ll send the password separately.','「平渓ひつじさんぽ」で一緒に遊ぼう！部屋番号 {c}、パスワードは別で送るね。','“핑시 양 산책” 같이 해요! 방 번호 {c}, 비밀번호는 따로 알려 줄게요.');
 d('mp_copied','邀請已複製，密碼記得另外告訴朋友','Invite copied. Send the password separately','招待をコピーしました。パスワードは別で伝えてね','초대를 복사했어요. 비밀번호는 따로 알려 주세요');
 d('mp_copy_fail','沒辦法自動複製，房號是 {c}','Couldn’t copy automatically. The room code is {c}','自動でコピーできませんでした。部屋番号は {c}','자동 복사가 안 돼요. 방 번호는 {c}');
 d('mp_members','房間裡的小羊（{n}/8）','Sheep in this room ({n}/8)','部屋にいるひつじ（{n}/8）','방에 있는 양 ({n}/8)');
@@ -6092,13 +6134,23 @@ $('prompt').addEventListener('click',doInteract);
 /* =========================================================
    sheet panels
    ========================================================= */
-let sheetKind=null,sheetRe=null;
+let sheetKind=null,sheetRe=null,sheetKey='';
+const BRIEF=new Set(['poi','tourstop','zone']);   // cards about a place: short at first on a phone
+const smallScreen=matchMedia('(max-width:820px),(max-height:520px)');
+function sheetSize(big){const s=$('sheet'),b=s.classList.contains('brief');s.classList.toggle('big',b&&big);s.classList.toggle('shortc',b&&!big);$('sheetMore').setAttribute('aria-expanded',String(b&&big));}
 function openSheet(kind,eyebrow,title,html,re){$('sheet').classList.toggle('tall',html.includes('class="pass'));
+  {const k=kind+eyebrow,same=k===sheetKey&&$('sheet').classList.contains('big');sheetKey=k;$('sheet').classList.toggle('brief',BRIEF.has(kind));sheetSize(same);$('app').classList.add('with-card');}
   sheetKind=kind;sheetRe=re||null;$('sheetEyebrow').textContent=eyebrow;$('sheetTitle').textContent=title;$('sheetBody').innerHTML=html;$('sheet').hidden=false;$('sheetBody').scrollTop=0;
   for(const [k,id] of [['sheep','tSheep'],['list','tList'],['train','tTrain'],['stamps','tStamp'],['tour','tTour']])$(id).classList.toggle('on',k===kind);
 }
-function closeSheet(){claimAsk=false;$('sheet').hidden=true;sheetKind=null;sheetRe=null;for(const id of ['tSheep','tList','tTrain','tStamp','tTour'])$(id).classList.remove('on');canvas.focus({preventScroll:true});}
+function closeSheet(){claimAsk=false;sheetKey='';$('app').classList.remove('with-card');$('sheet').hidden=true;sheetKind=null;sheetRe=null;for(const id of ['tSheep','tList','tTrain','tStamp','tTour'])$(id).classList.remove('on');canvas.focus({preventScroll:true});}
 $('sheetClose').addEventListener('click',closeSheet);
+$('sheetMore').addEventListener('click',()=>sheetSize(!$('sheet').classList.contains('big')));
+/* swipe the top of the card: up for the long version, down for the short one, down again to put it away */
+{const h=document.querySelector('#sheet .sheet-head');let y0=null;
+  h.addEventListener('pointerdown',e=>{y0=smallScreen.matches&&$('sheet').classList.contains('brief')&&!e.target.closest('button')?e.clientY:null;if(y0!==null)try{h.setPointerCapture(e.pointerId);}catch(_){}} );
+  h.addEventListener('pointerup',e=>{if(y0===null)return;const dy=e.clientY-y0,big=$('sheet').classList.contains('big');y0=null;if(dy<-24)sheetSize(true);else if(dy>24){if(big)sheetSize(false);else closeSheet();}else if(Math.abs(dy)<6)sheetSize(!big);});
+  h.addEventListener('pointercancel',()=>{y0=null;});}
 $('sheetBody').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;
   if(a==='poi')openPOI(POIS.find(q=>q.id===v));
   else if(a==='gopoi')goPOI(POIS.find(q=>q.id===v));
@@ -6194,9 +6246,9 @@ function openPOI(p,o){
   else coordLine=`<p class="note">${esc(t('coord_est'))}</p>`;
   const tip=pt(p,'tip');
   const html=`${o&&o.top||''}${photosHTML(p)}<div class="meta">${catChip(p.cat)}<span class="fact">${esc(stname(p.zone))}</span></div>
-  <p class="lede">${esc(pt(p,'desc'))}</p>
+  <p class="lede">${esc(pt(p,'desc'))}</p>${p.buy&&smallScreen.matches?buyHTML(p):''}
   <dl class="kv"><div><dt>${esc(t('k_sig'))}</dt><dd>${esc(pt(p,'sig'))}</dd></div><div><dt>${esc(t('k_why'))}</dt><dd>${esc(pt(p,'why'))}</dd></div>${tip?`<div><dt>${esc(t('k_tip'))}</dt><dd>${esc(tip)}</dd></div>`:''}</dl>
-  ${tourTagHTML(p)}${p.buy?buyHTML(p):''}
+  ${tourTagHTML(p)}${p.buy&&!smallScreen.matches?buyHTML(p):''}
   ${coordLine}
   ${p.src?`<p class="note">${esc(t('k_src'))}：${p.src.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join('、')}</p>`:''}
   ${o&&o.row?o.row:`<div class="row"><button class="btn dark" type="button" data-act="gopoi" data-v="${p.id}">${esc(t('btn_go'))}</button><a class="btn ghost" href="${mapsUrl(p)}" target="_blank" rel="noopener">${esc(t('btn_gmaps'))}</a><button class="btn ghost" type="button" data-act="zone" data-v="${p.zone}">${esc(t('btn_zone',{s:stname(p.zone)}))}</button></div>`}`;
@@ -8578,7 +8630,7 @@ function openTourStop(){
     ${LANTSTOP[k]?`<div class="row"><button class="btn accent" type="button" data-act="tourwish">${esc(t(TOUR.wish?'tour_wish_again':'tour_wish'))}</button></div>`:''}
     ${last?`${tourCTA(r)}<div class="row"><button class="btn ghost" type="button" data-act="tourpick">${esc(t('tour_again'))}</button><button class="btn ghost" type="button" data-act="tourend">${esc(t('tour_end'))}</button></div>`
       :`<div class="row"><button class="btn accent" type="button" data-act="tournext">${esc(t('tour_next',{n:stopName(tourKey(r,i+1))}))} →</button><button class="btn ghost" type="button" data-act="tourend">${esc(t('tour_end'))}</button></div>`}</div>`;
-  openSheet('tourstop',t('tour_eyebrow'),x.h,body,openTourStop);photosWire($('sheetBody'));
+  openSheet('tourstop',smallScreen.matches?`${t('tour_stop_n',{i:i+1,n})} · ${stopTime(r.stops[i])} · ${t('tour_route',{n:r.no})}`:t('tour_eyebrow'),x.h,body,openTourStop);photosWire($('sheetBody'));
 }
 function renderTour(){
   const el=$('tour');if(!TOUR.on){el.hidden=true;app.style.setProperty('--tour-h','0px');return;}const r=TOUR.r,n=r.stops.length,i=TOUR.i,p=tourStop(r,i),nm=stopName(p.key);
